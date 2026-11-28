@@ -14,84 +14,85 @@ REJECTED = CustomUser.StatusChoices.REJECTED
 
 
 SEED_USERS = [
-  {
-    "username": "admin",
-    "email": "admin@admin.com",
-    "password": "admin",
-    "first_name": "Andrew",
-    "last_name": "Amon",
-    "role": Admin,
-    "status": ACTIVE,
-  },
-  {
-    "username": "teacher",
-    "email": "teacher@teacher.com",
-    "password": "teacher",
-    "first_name": "Clark",
-    "last_name": "Stone",
-    "role": Teacher,
-    "status": ACTIVE,
-  },
-  {
-    "username": "pteacher",
-    "email": "teacher@teacher.com",
-    "password": "teacher",
-    "first_name": "Amanda",
-    "last_name": "Kening",
-    "role": Teacher,
-    "status": PENDING,
-  },
-  {
-    "username": "rteacher",
-    "email": "teacher@teacher.com",
-    "password": "teacher",
-    "first_name": "Joeane",
-    "last_name": "Plumbob",
-    "role": Teacher,
-    "status": REJECTED,
-  },
-  {
-    "username": "student",
-    "email": "student@student.com",
-    "password": "student",
-    "first_name": "Rob",
-    "last_name": "Banks",
-    "role": Student,
-    "status": ACTIVE,
-  },
+    {
+        "username": "admin",
+        "email": "admin@admin.com",
+        "password": "admin",
+        "first_name": "Andrew",
+        "last_name": "Amon",
+        "role": Admin,
+        "status": ACTIVE,
+    },
+    {
+        "username": "teacher",
+        "email": "teacher@teacher.com",
+        "password": "teacher",
+        "first_name": "Clark",
+        "last_name": "Stone",
+        "role": Teacher,
+        "status": ACTIVE,
+    },
+    {
+        "username": "pteacher",
+        "email": "teacher@teacher.com",
+        "password": "teacher",
+        "first_name": "Amanda",
+        "last_name": "Kening",
+        "role": Teacher,
+        "status": PENDING,
+    },
+    {
+        "username": "rteacher",
+        "email": "teacher@teacher.com",
+        "password": "teacher",
+        "first_name": "Joeane",
+        "last_name": "Plumbob",
+        "role": Teacher,
+        "status": REJECTED,
+    },
+    {
+        "username": "student",
+        "email": "student@student.com",
+        "password": "student",
+        "first_name": "Rob",
+        "last_name": "Banks",
+        "role": Student,
+        "status": ACTIVE,
+    },
 ]
 
 
 class Command(BaseCommand):
-  help = """Seeds initial users for each role"""
+    help = """Seeds initial users for each role"""
 
-  def handle(self, *args, **options):
-    created_count = 0
+    def handle(self, *args, **options):
+        created_count = 0
 
-    with transaction.atomic():
-      for data in SEED_USERS:
+        with transaction.atomic():
+            for data in SEED_USERS:
+                if User.objects.filter(username=data["username"]).exists():
+                    self.stdout.write(
+                        self.style.WARNING(
+                            f"User with username {data["username"]} already exists. -- Skipped"
+                        )
+                    )
+                    continue
 
-        if User.objects.filter(username=data["username"]).exists():
-          self.stdout.write(self.style.WARNING(f"User with username {data["username"]} already exists. -- Skipped"))
-          continue
+                user = User.objects.create_user(
+                    username=data["username"],
+                    email=data["email"],
+                    password=data["password"],
+                    first_name=data["first_name"],
+                    last_name=data["last_name"],
+                    status=data["status"],
+                )
 
-        user = User.objects.create_user(
-          username=data["username"],
-          email=data["email"],
-          password=data["password"],
-          first_name=data["first_name"],
-          last_name=data["last_name"],
-          status=data["status"],
-        )
+                assign_role(user, data["role"])
 
-        assign_role(user, data["role"])
+                created_count += 1
 
-        created_count +=  1
+                self.stdout.write(self.style.SUCCESS(f"Created user: {user.username}"))
 
         self.stdout.write(
-          self.style.SUCCESS(f"Created user: {user.username}")
+            self.style.SUCCESS(f"\nDone! Created {created_count} new users(s).")
         )
-
-    self.stdout.write(
-      self.style.SUCCESS(f"\nDone! Created {created_count} new users(s).")
-    )
