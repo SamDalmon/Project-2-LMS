@@ -2,7 +2,6 @@ import {
   RouterProvider, createBrowserRouter, createRoutesFromElements, Route,
   Navigate
 } from 'react-router-dom'
-import './App.css'
 import Root from './components/Root'
 import SignIn from './pages/SignIn/SignIn'
 import StudentSignUp from './pages/StudentSignUp/StudentSignUp'
