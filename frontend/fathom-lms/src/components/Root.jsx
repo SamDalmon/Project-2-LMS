@@ -1,13 +1,13 @@
-import Header from "./Header/Header"
-import { Outlet } from "react-router-dom"
-
+import Header from "./Header/Header";
+import { Outlet } from "react-router-dom";
 
 export default function Root() {
-
-  return (<>
-    <Header />
-    <main>
-      <Outlet />
-    </main>
-  </>)
+  return (
+    <>
+      <Header />
+      <main>
+        <Outlet />
+      </main>
+    </>
+  );
 }

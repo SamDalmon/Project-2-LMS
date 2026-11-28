@@ -1,4 +1,4 @@
-@import '@/index.css';
+@import "@/index.css";
 
 .authLayout {
   display: flex;
@@ -20,7 +20,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-} 
+}
 
 .navContainer {
   width: 100%;
@@ -50,7 +50,7 @@
 @media (width <= 700px) {
   .navContainer {
     flex-direction: column;
-    gap: 10px
+    gap: 10px;
   }
 
   .authLayoutContainer {

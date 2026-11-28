@@ -1,6 +1,6 @@
-import apiClient, { logResponse } from "./apiClient";  
+import apiClient, { logResponse } from "./apiClient";
 
-const prefix = '/api/users/';
+const prefix = "/api/users/";
 
 export const usersApi = {
   getAllUsers: async () => {
@@ -11,18 +11,14 @@ export const usersApi = {
   },
 
   approveUser: async (user) => {
-    const response = await apiClient.post(
-      `${prefix}${user.pk}/approve/`
-    );
+    const response = await apiClient.post(`${prefix}${user.pk}/approve/`);
     logResponse(response);
 
     return response.data;
   },
 
   rejectUser: async (user) => {
-    const response = await apiClient.post(
-      `${prefix}${user.pk}/reject/`
-    );
+    const response = await apiClient.post(`${prefix}${user.pk}/reject/`);
     logResponse(response);
 
     return response.data;
@@ -31,11 +27,10 @@ export const usersApi = {
   updateUser: async (updatedUser) => {
     const response = await apiClient.put(
       `${prefix}${updatedUser.pk}/`,
-      updatedUser
+      updatedUser,
     );
     logResponse(response);
 
     return response.data;
-  }
-}
-
+  },
+};

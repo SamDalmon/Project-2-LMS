@@ -1,23 +1,23 @@
-import axios from 'axios'
+import axios from "axios";
 
 const isLogging = false;
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/',
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/",
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json'
-  }
-})
+    "Content-Type": "application/json",
+  },
+});
 export default apiClient;
 
 let onLogoutCallback = () => {
-  window.location.href = '/sign-in';
-}
+  window.location.href = "/sign-in";
+};
 
 export const refreshClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/',
-  withCredentials: true
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/",
+  withCredentials: true,
 });
 
 let isRefreshing = false;
@@ -29,7 +29,7 @@ const processQueue = (error) => {
       promise.reject(error);
     } else {
       promise.resolve();
-    };
+    }
   });
   failedQueue = [];
 };
@@ -40,17 +40,18 @@ apiClient.interceptors.response.use(
     const originalRequest = error.config;
 
     if (
-      originalRequest.url.includes('/auth/login') ||
-      originalRequest.url.includes('/auth/token/refresh')
+      originalRequest.url.includes("/auth/login") ||
+      originalRequest.url.includes("/auth/token/refresh")
     ) {
       return Promise.reject(error);
     }
 
-    if(error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
-        }).then(() => apiClient(originalRequest))
+        })
+          .then(() => apiClient(originalRequest))
           .catch((error) => Promise.reject(error));
       }
 
@@ -58,14 +59,14 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        await refreshClient.post('/api/users/auth/token/refresh');
+        await refreshClient.post("/api/users/auth/token/refresh");
 
         processQueue(null);
 
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
-        if (!originalRequest.url.includes('/auth/user')) {
+        if (!originalRequest.url.includes("/auth/user")) {
           onLogoutCallback();
         }
         return Promise.reject(refreshError);
@@ -75,21 +76,20 @@ apiClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
-)
+  },
+);
 
-
-export function logResponse(response){
-  if (isLogging){
-    console.log('Status: ', response.status);
-    console.log('Data: ', JSON.stringify(response.data));
+export function logResponse(response) {
+  if (isLogging) {
+    console.log("Status: ", response.status);
+    console.log("Data: ", JSON.stringify(response.data));
   }
 }
 
 export function isRequestCanceled(error) {
-  return axios.isCancel(error)
+  return axios.isCancel(error);
 }
 
 export function isClientError(error) {
-  return axios.isAxiosError(error)
+  return axios.isAxiosError(error);
 }

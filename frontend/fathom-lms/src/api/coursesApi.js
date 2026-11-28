@@ -1,6 +1,6 @@
 import apiClient, { logResponse } from "./apiClient";
 
-const prefix = '/api/courses/'
+const prefix = "/api/courses/";
 
 export const coursesApi = {
   getAllCourses: async (signal) => {
@@ -13,15 +13,12 @@ export const coursesApi = {
   addCourse: async (newCourse) => {
     const response = await apiClient.post(prefix, newCourse);
     logResponse(response);
-    
+
     return response.data;
   },
 
   editCourse: async (newCourse) => {
-    const response = await apiClient.put(
-      `${prefix}${newCourse.id}`,
-      newCourse
-    );
+    const response = await apiClient.put(`${prefix}${newCourse.id}`, newCourse);
     logResponse(response);
 
     return response.data;
@@ -40,4 +37,4 @@ export const coursesApi = {
 
     return response.data;
   },
-}
+};

@@ -1,19 +1,20 @@
-@import '@/index.css';
+@import "@/index.css";
 
-.infoKey, .infoValue {
+.infoKey,
+.infoValue {
   color: var(--dark-text);
   text-align: start;
   padding: 0px;
   margin: 0px;
 }
 
-.infoKey { 
-  text-align: start; 
+.infoKey {
+  text-align: start;
   text-transform: capitalize;
   font-weight: bold;
 }
 
-.infoValue { 
+.infoValue {
   margin-left: 10px;
   text-wrap: wrap;
   overflow-wrap: break-word;
@@ -26,7 +27,7 @@
   min-width: 400px;
   border: 2px solid #c1c1c1;
   border-radius: var(--radius-md);
-  padding: 10px
+  padding: 10px;
 }
 
 .userInfoContainer {

@@ -1,16 +1,16 @@
 :root {
   --primary-theme: #d183c9;
-  --secondary-theme: #3185FC;
-  --background-color: #F2F5EA;
-  --header-background-color: #D6D8D2;
+  --secondary-theme: #3185fc;
+  --background-color: #f2f5ea;
+  --header-background-color: #d6d8d2;
   --dark-text: #310841;
-  --error-red: #FF0000;
+  --error-red: #ff0000;
   --button-grey: #d0d0d0;
 
   --header-height: 3.5rem;
-  
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   --font-sm: 0.875rem;
@@ -29,11 +29,12 @@
 }
 
 html {
-  background-image: url('./assets/Background\ image.jpg');
+  background-image: url("./assets/Background\ image.jpg");
   background-color: var(--background-color);
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
@@ -72,7 +73,7 @@ a {
 }
 
 a:hover {
-  color: #0000FF
+  color: #0000ff;
 }
 
 a:visited {

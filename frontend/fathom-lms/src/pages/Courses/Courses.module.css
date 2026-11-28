@@ -1,8 +1,8 @@
-@import '@/index.css';
+@import "@/index.css";
 
 .courses {
   display: grid;
-  grid-template-columns: repeat(2,max(200px, 20vw));
+  grid-template-columns: repeat(2, max(200px, 20vw));
   grid-auto-rows: max(250px, 20vh);
   gap: 10px;
   width: 100%;

@@ -1,6 +1,5 @@
 @import "@/index.css";
 
-
 .mainContainer {
   display: flex;
   box-sizing: border-box;
@@ -20,11 +19,11 @@
   justify-content: center;
 }
 
-.mainContainer[is-editing='false']:hover {
+.mainContainer[is-editing="false"]:hover {
   border-color: var(--secondary-theme);
 }
 
-.mainContainer[is-editing='false']:hover * {
+.mainContainer[is-editing="false"]:hover * {
   color: var(--secondary-theme);
 }
 

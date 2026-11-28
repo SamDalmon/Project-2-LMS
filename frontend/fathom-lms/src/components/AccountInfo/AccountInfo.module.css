@@ -1,4 +1,4 @@
-@import '@/index.css';
+@import "@/index.css";
 
 .accountContainer {
   display: flex;
@@ -10,7 +10,7 @@
 
 .accountContainer:hover {
   background-color: var(--header-background-color);
-  filter: brightness(0.90);
+  filter: brightness(0.9);
 }
 
 .accountIcon {
@@ -26,7 +26,8 @@
   min-width: max-content;
 }
 
-.username, .role {
+.username,
+.role {
   color: var(--dark-text);
   text-align: right;
   display: block;
