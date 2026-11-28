@@ -9,11 +9,14 @@ To provide a secure system
 
 **Frontend** 
 * **Framework**: ReactJS
+* **Linting**: ESLint
+* **Formatting**: Prettier
 
 **Backend** 
 * **Framework**: Django
 * **Authentication**: dj-rest-auth
 * **User Roles**: django-role-permissions
+* **Linting and Formatting**: Ruff 
 
 **Database**: SQLite  
 
@@ -22,7 +25,7 @@ To provide a secure system
 ## Backend
 run in ```/backend```
 1. ```python3 -m venv main-venv && main-venv/bin/pip```
-2. ```pip install -r requirements.txt```
+2. ```python -m pip install ".[dev]"```
 3. ```source main-venv/bin/activate```
 4. ```python manage.py migrate```
 
