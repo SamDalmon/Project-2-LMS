@@ -1,5 +1,5 @@
 import js from '@eslint/js'
-import stylisticJs from '@stylistic/eslint-plugin-js';
+import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
@@ -9,7 +9,7 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     plugins: {
-      '@stylistic/js': stylisticJs,
+      '@stylistic': stylistic,
     },
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -22,7 +22,7 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
-      '@stylistic/js/linebreak-style': ['error', 'windows'],
+      '@stylistic/linebreak-style': ['error', 'windows'],
     },
   },
 ])
