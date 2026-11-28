@@ -16,5 +16,8 @@
   "cSpell.words": [
     "pycache",
     "venv"
-  ]
+  ],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true
 }
