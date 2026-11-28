@@ -1,0 +1,5 @@
+cd frontend/fathom-lms
+npx lint-staged
+cd ../..
+
+backend/main-venv/Scripts/pre-commit.exe run
