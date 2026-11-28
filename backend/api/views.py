@@ -1,22 +1,24 @@
-from rest_framework import generics, viewsets, mixins, status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.decorators import action
-from rest_framework.response import Response
 from django.db.models import Exists, OuterRef
-from .models import CourseEnrollment, Course
 from django.shortcuts import get_object_or_404
+from rest_framework import generics, mixins, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
 from users.permissions import (
-  CanSelfEnroll, 
-  CanSelfUnEnroll,
   CanCreateCourses,
   CanDeleteCourses,
+  CanSelfEnroll,
+  CanSelfUnEnroll,
   IsActive,
 )
 
+from .models import Course, CourseEnrollment
 from .serializers import (
   CourseEnrollmentSerializer,
   CourseSerializer,
 )
+
 
 # Course Views
 class CourseListCreateView(
@@ -27,7 +29,7 @@ class CourseListCreateView(
   queryset = Course.objects.all()
   serializer_class = CourseSerializer
   base_permissions = [IsAuthenticated]
-  
+
   action_permissions = {
     'POST': [CanCreateCourses, IsActive],
   }
@@ -38,10 +40,10 @@ class CourseListCreateView(
     extra_permissions = self.action_permissions.get(self.request.method)
     if extra_permissions is not None:
       permissions += extra_permissions
-    
+
     return [permission() for permission in permissions]
 
-  def get_queryset(self): 
+  def get_queryset(self):
     return Course.objects.annotate(
       is_enrolled = Exists(
         CourseEnrollment.objects.filter(
@@ -55,7 +57,7 @@ class CourseDetailView(generics.RetrieveUpdateDestroyAPIView):
   queryset = Course.objects.all()
   serializer_class = CourseSerializer
   base_permissions = [IsAuthenticated, IsActive]
-    
+
   action_permissions = {
     'PUT': CanCreateCourses,
     'DELETE': CanDeleteCourses,
@@ -69,7 +71,7 @@ class CourseDetailView(generics.RetrieveUpdateDestroyAPIView):
       permissions.append(extra_permissions)
 
     return [permission() for permission in permissions]
-  
+
 
 class EnrollmentActionViewSet(viewsets.GenericViewSet):
   queryset = CourseEnrollment.objects.all()
@@ -94,7 +96,7 @@ class EnrollmentActionViewSet(viewsets.GenericViewSet):
   @action(
       detail=True,
       methods=["post"],
-  ) 
+  )
   def enroll(self, request, pk=None):
     course = get_object_or_404(Course, pk=pk)
     student = request.user
@@ -120,13 +122,13 @@ class EnrollmentActionViewSet(viewsets.GenericViewSet):
   @action(
         detail=True,
         methods=["delete"],
-  ) 
+  )
   def unenroll(self, request, pk=None):
     course = get_object_or_404(Course, pk=pk)
     student = request.user
 
     enrollment = CourseEnrollment.objects.filter(
-      user_id = student, 
+      user_id = student,
       course_id = course
     )
 
@@ -151,5 +153,4 @@ class EnrolledCoursesView(generics.ListAPIView):
     user = self.request.user
 
     return Course.objects.filter(courseenrollment__user_id=user)
-  
-  
+

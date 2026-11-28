@@ -1,10 +1,12 @@
-from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 from rolepermissions.roles import assign_role
+
 from users.roles import Student
+
 from ..models import Course, CourseEnrollment
 
 User = get_user_model()
@@ -20,7 +22,7 @@ class GetCoursesTests(TestCase):
       email = "user1@example.com",
       password = self.password,
     )
-    
+
     self.course1 = Course.objects.create(
       name = "course 1",
       description = "This is a course",
@@ -56,10 +58,9 @@ class GetCoursesTests(TestCase):
          user_id = self.studentUser,
          course_id = self.course1
       )
-  
+
       response = self.client.get(get_courses_url)
       enrolledCourses = [course for course in response.data if course["is_enrolled"]]
-  
+
       self.assertEqual(response.status_code, status.HTTP_200_OK)
       self.assertEqual(enrolledCourses[0]["id"], self.course1.id)
-  

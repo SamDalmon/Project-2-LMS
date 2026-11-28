@@ -1,13 +1,14 @@
-from django.contrib.auth import get_user_model
-from rest_framework import serializers
-from dj_rest_auth.serializers import LoginSerializer
 from dj_rest_auth.registration.serializers import RegisterSerializer
-from .roles import Teacher, Student
-from .models import CustomUser
-from rolepermissions.roles import assign_role
+from dj_rest_auth.serializers import LoginSerializer
+from django.contrib.auth import get_user_model
+from django.db import transaction
+from rest_framework import serializers
 from rolepermissions.checkers import get_user_roles
 from rolepermissions.permissions import available_perm_status
-from django.db import transaction
+from rolepermissions.roles import assign_role
+
+from .models import CustomUser
+from .roles import Student, Teacher
 
 User = get_user_model()
 
@@ -23,7 +24,7 @@ class GatedLoginSerializer(LoginSerializer):
 
     return attrs
 
-  
+
 class UserSerializer(serializers.HyperlinkedModelSerializer):
 
   role = serializers.SerializerMethodField()
@@ -34,7 +35,7 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
 
   def get_role(self, user):
     user_role = get_user_roles(user)
-    
+
     return user_role[0].get_name()
 
   def get_permissions(self, user):

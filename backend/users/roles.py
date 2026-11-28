@@ -1,5 +1,6 @@
 from rolepermissions.roles import AbstractUserRole
-from .constants import ModelAction, CRUD_ACTIONS, Model
+
+from .constants import CRUD_ACTIONS, Model, ModelAction
 
 makePermissionKey = lambda model, action: f"{model}_{action}"
 
@@ -40,4 +41,3 @@ class Student(AbstractUserRole):
 
 
 
-  

@@ -1,9 +1,10 @@
-from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.core.management.base import BaseCommand
 from django.db import transaction
 from rolepermissions.roles import assign_role
-from ...roles import *
+
 from ...models import CustomUser
+from ...roles import *
 
 User = get_user_model()
 
@@ -25,11 +26,11 @@ class Command(BaseCommand):
     with transaction.atomic():
       for i in range(0, options[self.NUM_TEACHERS]):
         username = f"teacher{i}"
-        
+
         if User.objects.filter(username=username).exists():
           self.stdout.write(self.style.WARNING(f"User with username {username} already exists. -- Skipped"))
           continue
-         
+
         teacher = User.objects.create_user(
           username= username,
           email= "teacher@teacher.com",
@@ -46,7 +47,7 @@ class Command(BaseCommand):
         self.stdout.write(
           self.style.SUCCESS(f"Created user: {teacher.username}")
         )
-        
+
     self.stdout.write(
       self.style.SUCCESS(f"\nDone! Created {created_count} new users(s).")
     )

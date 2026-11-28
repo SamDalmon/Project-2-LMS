@@ -1,12 +1,14 @@
-from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 from rolepermissions.roles import assign_role
+
+from users.roles import Student
+
 from ..models import Course, CourseEnrollment
 from ..serializers import CourseSerializer
-from users.roles import Student
 
 User = get_user_model()
 
@@ -51,7 +53,7 @@ class UserEnrollmentManagementTests(TestCase):
 
     data = {}
     response = self.client.post(enroll_url, data, format='json')
-    
+
     self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
 
@@ -62,24 +64,24 @@ class UserEnrollmentManagementTests(TestCase):
         course_id = self.course1,
     )
     unenroll_url = reverse("api:enrollment-actions-unenroll", kwargs={"pk": self.course1.pk})
-    
+
     assign_role(self.user1, Student)
-    self.client.force_authenticate(user=self.user1)  
+    self.client.force_authenticate(user=self.user1)
     data = {}
     response = self.client.delete(unenroll_url, data, format='json')
-    
+
     self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
 
   def test_course_unenrollment_failure(self):
     """Ensure a error is thrown if a student tries to unenroll from a course they're not enrolled in"""
     unenroll_url = reverse("api:enrollment-actions-unenroll", kwargs={"pk": self.course1.pk})
-    
+
     assign_role(self.user1, Student)
-    self.client.force_authenticate(user=self.user1)  
+    self.client.force_authenticate(user=self.user1)
     data = {}
     response = self.client.delete(unenroll_url, data, format='json')
-    
+
     self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
 
@@ -100,12 +102,12 @@ class UserEnrollmentManagementTests(TestCase):
     expected_data = CourseSerializer(self.course1).data
 
     assign_role(self.user1, Student)
-    self.client.force_authenticate(user=self.user1)  
+    self.client.force_authenticate(user=self.user1)
     data = {}
     response = self.client.get(enrolled_courses_url, data, format='json')
 
     self.assertEqual(response.status_code, status.HTTP_200_OK)
-    
+
     data = response.data
     self.assertEqual(len(data), 1)
     self.assertEqual(data[0], expected_data)
@@ -113,4 +115,4 @@ class UserEnrollmentManagementTests(TestCase):
 
 
 
-    
+

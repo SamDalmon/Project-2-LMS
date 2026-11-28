@@ -1,8 +1,10 @@
 from rest_framework.permissions import BasePermission
 from rolepermissions.checkers import has_permission
-from .roles import makePermissionKey
-from .constants import (Model, ModelAction)
+
+from .constants import Model, ModelAction
 from .models import CustomUser
+from .roles import makePermissionKey
+
 
 class IsActive(BasePermission):
   message = "You must be approved by the admin before you can perform this action"
@@ -43,6 +45,5 @@ class CanDeleteCourses(BasePermission):
 
   def has_permission(self, request, view):
     return has_permission(request.user, makePermissionKey(Model.COURSE, ModelAction.DELETE))
-  
 
-  
+

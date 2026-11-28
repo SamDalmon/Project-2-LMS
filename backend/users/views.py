@@ -1,19 +1,19 @@
-from django.urls import reverse_lazy
-from django.shortcuts import render
-from rest_framework import status, viewsets, mixins, generics
-from rest_framework.decorators import action
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.views import APIView
-from dj_rest_auth.registration.views import RegisterView
-from rolepermissions.checkers import get_user_roles
-from django.contrib.auth import get_user_model
-from .permissions import CanManageUsers, IsActive
-from .serializers import UserSerializer, RegisterSerializer
 from dj_rest_auth.jwt_auth import set_jwt_cookies
+from dj_rest_auth.registration.views import RegisterView
+from django.contrib.auth import get_user_model
+from django.urls import reverse_lazy
+from rest_framework import generics, mixins, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rolepermissions.checkers import get_user_roles
+
+from .constants import CRUD_ACTIONS, Model, ModelAction, Role
 from .forms import CustomUserCreationForm
-from .roles import Teacher, Student
-from .constants import ModelAction, CRUD_ACTIONS, Role, Model
+from .permissions import CanManageUsers, IsActive
+from .roles import Student, Teacher
+from .serializers import RegisterSerializer, UserSerializer
 
 User = get_user_model()
 

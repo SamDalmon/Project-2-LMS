@@ -52,9 +52,9 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
 
     'corsheaders',
-    
+
     'rolepermissions',
-    
+
     'api',
     'users',
 ]

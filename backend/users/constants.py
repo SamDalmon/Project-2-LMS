@@ -1,5 +1,6 @@
 from enum import StrEnum
 
+
 # Actions to be performed on models
 class ModelAction(StrEnum):
   CREATE = "create"

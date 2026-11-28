@@ -1,12 +1,13 @@
-from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
-from rolepermissions.roles import assign_role
 from rolepermissions.checkers import has_role
-from ..roles import Admin, Teacher
+from rolepermissions.roles import assign_role
+
 from ..models import CustomUser
+from ..roles import Admin, Teacher
 
 User = get_user_model()
 
@@ -33,7 +34,7 @@ class AccessRequestTests(TestCase):
       "password2": self.password,
       "first_name": self.first_name,
       "last_name": self.last_name,
-    }    
+    }
 
     response = self.client.post(self.teacher_signup_url, data, format='json')
     self.assertEqual(response.status_code, status.HTTP_201_CREATED)
@@ -51,7 +52,7 @@ class AccessRequestTests(TestCase):
     data = {}
     response = self.client.post(approve_url, data, format='json')
     updated_teacher = User.objects.get(pk=teacher.pk)
-    
+
     self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
     self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.PENDING)
 
@@ -74,14 +75,14 @@ class AccessRequestTests(TestCase):
       approve_url = reverse("users:users-approve", kwargs={"pk": teacher.pk})
       data = {}
       self.client.force_authenticate(user=self.user)
-      
+
       response = self.client.post(approve_url, data, format='json')
       updated_teacher = User.objects.get(pk=teacher.pk)
-      
+
       self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
       self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.PENDING)
-  
-  
+
+
   def test_teacher_reject_not_authorized_failed(self):
     """Test rejecting a user while not being authorized"""
     teacher = self.signupTeacher()
@@ -106,7 +107,7 @@ class AccessRequestTests(TestCase):
 
     response = self.client.post(approve_url, data, format='json')
     updated_teacher = User.objects.get(pk=teacher.pk)
-  
+
     self.assertEqual(response.status_code, status.HTTP_200_OK)
     self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.ACTIVE)
 
@@ -121,9 +122,8 @@ class AccessRequestTests(TestCase):
 
     response = self.client.post(reject_url, data, format='json')
     updated_teacher = User.objects.get(pk=teacher.pk)
-  
+
     self.assertEqual(response.status_code, status.HTTP_200_OK)
     self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.REJECTED)
 
 
-  

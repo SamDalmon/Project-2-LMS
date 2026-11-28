@@ -1,14 +1,14 @@
 
-from django.test import TestCase
-from django.contrib.auth import get_user_model
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
-from rest_framework.test import APITestCase
-from rolepermissions.roles import get_user_roles, assign_role
 from rolepermissions.checkers import has_role
-from ..roles import Teacher, Student
+from rolepermissions.roles import assign_role
+
 from ..models import CustomUser
+from ..roles import Student, Teacher
 
 # Auth tests created with help from Gemini
 User = get_user_model()
@@ -63,7 +63,7 @@ class AuthTests(TestCase):
     # Verify the tokens are delivered through cookies, not the response body.
     self.assertEqual(response.status_code, status.HTTP_201_CREATED)
     self.assert_signup_tokens_are_cookies(response)
-    
+
     # Verify user was actually saved to the database
     self.assertTrue(User.objects.filter(username=self.username).exists())
 
@@ -91,7 +91,7 @@ class AuthTests(TestCase):
       # Verify the tokens are delivered through cookies, not the response body.
       self.assertEqual(response.status_code, status.HTTP_201_CREATED)
       self.assert_signup_tokens_are_cookies(response)
-      
+
       # Verify user was actually saved to the database
       self.assertTrue(User.objects.filter(username=self.username).exists())
 

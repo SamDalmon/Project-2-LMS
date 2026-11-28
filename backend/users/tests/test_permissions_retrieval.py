@@ -1,10 +1,11 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
-from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APIClient
 from rolepermissions.roles import assign_role
-from users.roles import createAvailablePermissions, Teacher
+
+from users.roles import Teacher
 
 User = get_user_model()
 
@@ -25,7 +26,7 @@ class PermissionsRetrievalTests(TestCase):
     data = {}
 
     response = self.client.get(self.permissions_url, data, format='json')
-    
+
     self.assertEqual(response.status_code, status.HTTP_200_OK)
     self.assertIn("permissions", response.json())
 
@@ -36,10 +37,9 @@ class PermissionsRetrievalTests(TestCase):
     data = {}
 
     response = self.client.get(self.permissions_url, data, format='json')
-    
+
     self.assertEqual(response.status_code, status.HTTP_200_OK)
     data = response.json()
     self.assertEqual(data["permissions"],[])
     self.assertEqual(data["roles"],[])
-    
-    
+
