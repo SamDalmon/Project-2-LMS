@@ -22,7 +22,7 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
-      '@stylistic/linebreak-style': ['error', 'windows'],
+      "@stylistic/linebreak-style": ["error", "unix"],
     },
   },
 ])
