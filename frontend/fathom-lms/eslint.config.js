@@ -11,14 +11,17 @@ export default defineConfig([
     plugins: {
       "@stylistic": stylistic,
     },
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,jsx}", "**/*.test.jsx"],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        ...globals.jest,
+      },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
