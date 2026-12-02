@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import vitest from "@vitest/eslint-plugin";
 import stylistic from "@stylistic/eslint-plugin";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -21,6 +22,7 @@ export default defineConfig([
       globals: {
         ...globals.browser,
         ...globals.jest,
+        ...vitest.environments.env.globals,
       },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
