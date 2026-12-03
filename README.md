@@ -58,6 +58,10 @@ Local Host: ```http://127.0.0.1:8000/```
 * ```python manage.py test``` to run all tests
 * ```python manage.py test {appName}``` to test a specific app
 
+## Frontend
+* ```npx vitest``` to run all tests
+* ```npx vitest path/to/file.test.jsx``` to test singular file
+
 # Database Structure
 ```mermaid
   erDiagram
@@ -151,6 +155,11 @@ Local Host: ```http://127.0.0.1:8000/```
 /api/users/auth/user/   dj_rest_auth.views.UserDetailsView      users:rest_user_details
 /api/users/constants    users.views.UserConstantsView   users:user-constants
 /api/users/permissions  users.views.UserPermissionsView users:user-permissions
+
+# TODOs
+* make account info not show in signin/sign up screens
+* make the signin page the entry point for the app
+* add in an error boundary
 
 # Future Improvements 
 
