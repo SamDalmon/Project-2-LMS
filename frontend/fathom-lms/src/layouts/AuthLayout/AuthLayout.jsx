@@ -118,7 +118,7 @@ export default function AuthLayout({
               )}
               <ul>
                 {messages.map((error, index) => (
-                  <li className={styles.auth - error} key={`${field}-${index}`}>
+                  <li className={styles.authError} key={`${field}-${index}`}>
                     {String(error)}
                   </li>
                 ))}
