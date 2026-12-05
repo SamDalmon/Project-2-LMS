@@ -79,6 +79,7 @@ export default function AccountInfo() {
       </div>
       <Menu
         id={menuId}
+        data-testid="user-menu"
         anchorEl={anchorEl}
         anchorOrigin={{
           vertical: "bottom",
