@@ -31,6 +31,7 @@ describe("SignIn", () => {
 
     const fakeResponse = {
       data: {
+        status: 200,
         access:
           "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDMzMjQwLCJpYXQiOjE3OTY0MzI5NDAsImp0aSI6ImY3MDNjYTU5NTMzOTRmOWRhZjE3NmUxZDNmNWFlNWVjIiwidXNlcl9pZCI6IjEifQ.JkRbBi-yuDJ6EqyGgDsslTRifR1fVurKMqdv8YLD0pY",
         refresh: "",
@@ -70,7 +71,6 @@ describe("SignIn", () => {
         <MemoryRouter>
           <SignIn />
         </MemoryRouter>
-        ,
       </AuthProvider>,
     );
 
@@ -88,6 +88,45 @@ describe("SignIn", () => {
         password,
       });
       expect(mockNavigate).toHaveBeenCalledWith("/courses");
+    });
+  });
+
+  it("handles to Auth failure", async () => {
+    const user = userEvent.setup();
+    const username = "reallyCoolUsername";
+    const password = "Password123";
+
+    const fakeResponse = {
+      data: {
+        status: 400,
+        non_field_errors: ["Unable to log in with provided credentials."],
+      },
+    };
+
+    axios.post.mockResolvedValueOnce(fakeResponse);
+
+    render(
+      <AuthProvider>
+        <MemoryRouter>
+          <SignIn />
+        </MemoryRouter>
+      </AuthProvider>,
+    );
+
+    await screen.findAllByText(/sign in/i);
+    const usernameField = screen.getByLabelText(/username/i);
+    const passwordField = screen.getByLabelText(/password/i);
+
+    await user.type(usernameField, username);
+    await user.type(passwordField, password);
+    await user.click(screen.getByText(/submit/i));
+
+    await waitFor(() => {
+      expect(axios.post).toHaveBeenCalledWith("/api/users/auth/login", {
+        username,
+        password,
+      });
+      expect(mockNavigate).not.toHaveBeenCalledWith("/courses");
     });
   });
 });
