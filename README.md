@@ -160,6 +160,9 @@ Local Host: ```http://127.0.0.1:8000/```
 * make account info not show in signin/sign up screens
 * make the signin page the entry point for the app
 * add in an error boundary
+* edd error message system
+* fix add Course tile Text inputs to stretch full width
+* stop new course being added on api fail
 
 # Future Improvements 
 
