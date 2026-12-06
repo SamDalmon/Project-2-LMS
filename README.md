@@ -23,11 +23,18 @@ To provide a secure system
 # Project Setup
 
 ## Backend
-run in ```/backend```
-1. ```python3 -m venv main-venv && main-venv/bin/pip```
-2. ```python -m pip install ".[dev]"```
-3. ```source main-venv/bin/activate```
-4. ```python manage.py migrate```
+Requires **Python 3.13+**. Run in ```/backend```
+1. Create the venv
+    * macOS: ```python3 -m venv main-venv```
+    * Windows: ```py -3.13 -m venv main-venv```
+2. Activate the venv
+    * macOS: ```source main-venv/bin/activate```
+    * Windows (PowerShell): ```main-venv\Scripts\Activate.ps1```
+    * Windows (cmd): ```main-venv\Scripts\activate.bat```
+    * If PowerShell blocks the script, run this once: ```Set-ExecutionPolicy -Scope CurrentUser RemoteSigned```
+3. Install dependencies: ```python -m pip install -e ".[dev]"```
+4. Set up the database: ```python manage.py migrate```
+5. (VS Code) Run **Python: Select Interpreter** from the Command Palette and choose ```backend/main-venv```. VS Code remembers this per workspace and activates the venv in new terminals.
 
 ## Frontend
 run in ```/fathom-lms```
@@ -35,18 +42,14 @@ run in ```/fathom-lms```
 
 # How to start
 
-**Frontend**: 
-Run Local: ```npm run dev```
-Local Host: ```http://localhost:5173/```
+**Frontend** (run in ```/fathom-lms```)
+* Run Local: ```npm run dev```
+* Local Host: ```http://localhost:5173/```
 
-**Backend** (run from `backend/`): 
-Create venv (first time) ```python3 -m venv main-venv && main-venv/bin/pip install -r requirements.txt```
-Activate venv 
-- (macOS) ```source main-venv/bin/activate``` 
-- or (Windows) ```main-venv/Scripts/Activate.ps1```
-VS Code activates it automatically in new terminals (see `.vscode/settings.json`).
-Run Local ```python manage.py runserver```
-Local Host: ```http://127.0.0.1:8000/```
+**Backend** (run in ```/backend```, after completing [Project Setup](#project-setup))
+* Activate the venv (skip if VS Code already did): see Project Setup step 2
+* Run Local: ```python manage.py runserver```
+* Local Host: ```http://127.0.0.1:8000/```
 
 # If theres a database schema change
 1. ```python manage.py makemigrations```
