@@ -7,12 +7,14 @@ db.sqlite3
 db.sqlite3-journal
 media/
 staticfiles/
+*.egg-info/
 
 # --- Virtual Environments ---
 venv/
 env/
 ENV/
 .env/
+main-vemv
 
 # --- Node & React ---
 node_modules/
