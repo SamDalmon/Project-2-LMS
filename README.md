@@ -61,6 +61,10 @@ run in ```/fathom-lms```
 * ```python manage.py test``` to run all tests
 * ```python manage.py test {appName}``` to test a specific app
 
+## Frontend
+* ```npx vitest``` to run all tests
+* ```npx vitest path/to/file.test.jsx``` to test singular file
+
 # Database Structure
 ```mermaid
   erDiagram
@@ -154,6 +158,14 @@ run in ```/fathom-lms```
 /api/users/auth/user/   dj_rest_auth.views.UserDetailsView      users:rest_user_details
 /api/users/constants    users.views.UserConstantsView   users:user-constants
 /api/users/permissions  users.views.UserPermissionsView users:user-permissions
+
+# TODOs
+* make account info not show in signin/sign up screens
+* make the signin page the entry point for the app
+* add in an error boundary
+* edd error message system
+* fix add Course tile Text inputs to stretch full width
+* stop new course being added on api fail
 
 # Future Improvements 
 
