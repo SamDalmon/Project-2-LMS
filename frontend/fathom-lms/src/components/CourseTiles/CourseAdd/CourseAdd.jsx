@@ -22,7 +22,7 @@ export default function CourseAdd({
         aria-label="Add Course"
       >
         {isEditing ? (
-          <div>
+          <div className={styles.editContainer}>
             <CourseEdit
               initialCourse={{ title: "", description: "" }}
               isEditing={isEditing}

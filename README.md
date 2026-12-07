@@ -164,7 +164,6 @@ run in ```/fathom-lms```
 * make account info not show in signin/sign up screens
 * add in an error boundary
 * edd error message system
-* fix add Course tile Text inputs to stretch full width
 * stop new course being added on api fail
 
 # Future Improvements 
