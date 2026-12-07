@@ -25,15 +25,15 @@ class GetCoursesTests(TestCase):
         )
 
         self.course1 = Course.objects.create(
-            name="course 1",
+            title="course 1",
             description="This is a course",
         )
         self.course2 = Course.objects.create(
-            name="course 2",
+            title="course 2",
             description="This is a course",
         )
         self.course3 = Course.objects.create(
-            name="course 3",
+            title="course 3",
             description="This is a course",
         )
 

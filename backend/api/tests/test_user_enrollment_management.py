@@ -32,15 +32,15 @@ class UserEnrollmentManagementTests(TestCase):
         )
 
         self.course1 = Course.objects.create(
-            name="course 1",
+            title="course 1",
             description="This is a course",
         )
         self.course2 = Course.objects.create(
-            name="course 2",
+            title="course 2",
             description="This is a course",
         )
         self.course3 = Course.objects.create(
-            name="course 3",
+            title="course 3",
             description="This is a course",
         )
 
@@ -75,7 +75,8 @@ class UserEnrollmentManagementTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
     def test_course_unenrollment_failure(self):
-        """Ensure a error is thrown if a student tries to unenroll from a course they're not enrolled in"""
+        """Ensure a error is thrown if a student tries
+        to unenroll from a course they're not enrolled in"""
         unenroll_url = reverse(
             "api:enrollment-actions-unenroll", kwargs={"pk": self.course1.pk}
         )
@@ -88,7 +89,8 @@ class UserEnrollmentManagementTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
     def test_get_enrolled_courses_success(self):
-        """Ensure the correct courses are served when getting the list of courses a Student is enrolled in"""
+        """Ensure the correct courses are served when getting
+        the list of courses a Student is enrolled in"""
         enrolled_courses_url = reverse("api:user-courses")
 
         CourseEnrollment.objects.bulk_create(
