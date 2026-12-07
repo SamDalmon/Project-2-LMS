@@ -16,6 +16,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Root />}>
+      <Route index element={<Navigate to="sign-in"/>} />
       <Route path="/sign-in" element={<SignIn />} />
       <Route path="/student-sign-up" element={<StudentSignUp />} />
       <Route path="/teacher-sign-up" element={<TeacherSignUp />} />
