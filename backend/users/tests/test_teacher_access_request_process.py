@@ -54,7 +54,7 @@ class AccessRequestTests(TestCase):
         response = self.client.post(approve_url, data, format="json")
         updated_teacher = User.objects.get(pk=teacher.pk)
 
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.PENDING)
 
     def test_teacher_reject_failed(self):
@@ -65,7 +65,7 @@ class AccessRequestTests(TestCase):
         response = self.client.post(reject_url, data, format="json")
         updated_teacher = User.objects.get(pk=teacher.pk)
 
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(updated_teacher.status, CustomUser.StatusChoices.PENDING)
 
     def test_teacher_approve_not_authorized_failed(self):
