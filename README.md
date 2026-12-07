@@ -58,6 +58,7 @@ run in ```/fathom-lms```
 # Testing
 
 ## Backend
+* Activate the venv (skip if VS Code already did): see Project Setup step 2
 * ```python manage.py test``` to run all tests
 * ```python manage.py test {appName}``` to test a specific app
 
