@@ -17,3 +17,7 @@
   gap: 10px;
   margin-bottom: auto;
 }
+
+.new {
+  border: 4px dashed var(--dark-text);
+}

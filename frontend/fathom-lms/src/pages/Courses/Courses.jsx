@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
 import CourseTile from "../../components/CourseTiles/CourseTile/CourseTile";
-import CourseAdd from "../../components/CourseTiles/CourseAdd/CourseAdd";
+import AddCourseButton from "../../components/CourseTiles/AddCourseButton/AddCourseButton";
 import DualSwitch from "../../components/DualSwitch";
 import { useAuth } from "../../context/AuthContext";
 import { coursesApi } from "../../api/coursesApi";
@@ -26,7 +26,7 @@ export default function Courses() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const PLACEHOLDER_ID = -1;
+  const NEW_COURSE_ID = -1;
 
   const filterEnrolled = dualSwitchAlignment === "right";
 
@@ -136,14 +136,19 @@ export default function Courses() {
       <MainLayout
         content={
           <div className={styles.courses}>
-            {canAddEdit && (
-              <CourseAdd
-                isEditing={editingId === PLACEHOLDER_ID}
-                onEdit={() => setEditingId(PLACEHOLDER_ID)}
+            {canAddEdit && ( editingId === NEW_COURSE_ID ? (
+              <CourseEdit 
+                key={NEW_COURSE_ID}
+                isNew
+                initialCourse={{ title: "", description: ""}}
                 onSave={handleAdd}
                 onCancel={() => setEditingId(null)}
               />
-            )}
+            ) : (
+              <AddCourseButton
+                onAdd={() => setEditingId(NEW_COURSE_ID)}
+              />
+            ))}
             {displayCourses.map((course) => 
               (canAddEdit && editingId === course.id) ? (
                 <CourseEdit 

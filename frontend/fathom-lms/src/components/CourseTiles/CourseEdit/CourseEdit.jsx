@@ -5,6 +5,7 @@ import TeacherActions from "../TeacherActions/TeacherActions";
 
 export default function CourseEdit({
   initialCourse: { id, title, description },
+  isNew = false,
   onSave,
   onCancel,
 }) {
@@ -51,7 +52,7 @@ export default function CourseEdit({
   };
 
   return (
-    <div className={styles.courseEditContainer}>
+    <div className={`${styles.courseEditContainer} ${isNew ? styles.new : ""}`}>
       <div className={styles.editContainer}>
         <TextField
           name="title"
