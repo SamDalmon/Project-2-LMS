@@ -12,6 +12,7 @@ import TeacherSignUp from "./pages/TeacherSignUp/TeacherSignUp";
 import Courses from "./pages/Courses/Courses";
 import UserManagement from "./pages/UserManagement/UserManagement";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { Toaster } from "sonner";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -33,6 +34,7 @@ function App() {
   return (
     <>
       <RouterProvider router={router} />
+      <Toaster richColors/>
     </>
   );
 }
