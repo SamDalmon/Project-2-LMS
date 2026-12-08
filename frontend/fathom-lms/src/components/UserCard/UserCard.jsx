@@ -5,9 +5,9 @@ import { Stack, Button } from "@mui/material";
 
 export default function UserCard({
   user,
-  setEditingId,
-  handleApprove,
-  handleReject,
+  onEdit,
+  onApprove,
+  onReject,
   isCurrentUser,
 }) {
   const userInfo = {
@@ -62,7 +62,7 @@ export default function UserCard({
           <>
             <Button
               id="approve-button"
-              onClick={() => handleApprove(user)}
+              onClick={() => onApprove(user)}
               variant="contained"
               sx={{ backgroundColor: "var(--primary-theme)" }}
             >
@@ -70,7 +70,7 @@ export default function UserCard({
             </Button>
             <Button
               id="reject-button"
-              onClick={() => handleReject(user)}
+              onClick={() => onReject(user)}
               variant="contained"
               sx={{ backgroundColor: "var(--secondary-theme)" }}
             >
@@ -81,7 +81,7 @@ export default function UserCard({
         {user.status !== "PENDING" && (
           <Button
             id="edit-button"
-            onClick={() => setEditingId(user.pk)}
+            onClick={onEdit}
             variant="contained"
             sx={{
               backgroundColor: "var(--button-grey)",
