@@ -1,4 +1,5 @@
 import styles from "./UserManagement.module.css";
+import { toast } from "sonner";
 import UserCard from "../../components/UserCard/UserCard";
 import EditUserCard from "../../components/EditUserCard/EditUserCard";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
@@ -55,6 +56,7 @@ export default function UserManagement() {
       console.error(
         `Approving user ${user.first_name} ${user.last_name} failed for ${error}`,
       );
+      toast.error(`Approving user ${user.first_name} ${user.last_name} failed`);
     }
   };
 
@@ -66,6 +68,7 @@ export default function UserManagement() {
       console.error(
         `Rejecting user ${user.first_name} ${user.last_name} failed for ${error}`,
       );
+      toast.error(`Rejecting user ${user.first_name} ${user.last_name} failed`);
     }
   };
 
@@ -75,8 +78,10 @@ export default function UserManagement() {
       await usersApi.updateUser(updatedUser);
       handleUserUpdate(updatedUser);
       setEditingId("");
+      toast.success(`Updating user ${updatedUser.username} succeeded`);
     } catch (error) {
       console.error(`Editing user ${updatedUser.username} failed for ${error}`);
+      toast.error(`Editing user ${updatedUser.username} failed`);
     }
 
     if (updatedUser.pk === user.pk) {

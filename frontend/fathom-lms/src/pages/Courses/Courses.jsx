@@ -1,5 +1,6 @@
 import styles from "./Courses.module.css";
 import { useState, useEffect, useMemo } from "react";
+import { toast } from "sonner";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
 import CourseTile from "../../components/CourseTiles/CourseTile/CourseTile";
 import CourseAdd from "../../components/CourseTiles/CourseAdd/CourseAdd";
@@ -69,10 +70,12 @@ export default function Courses() {
     try {
       const addedCourse = await coursesApi.addCourse(newCourse);
       setCourses([...allCourses, addedCourse]);
+      toast.success(`New course: ${newCourse.title} saved!`)
     } catch (error) {
       console.error(
         `Saving course ${JSON.stringify(newCourse)} failed for ${error}`,
       );
+      toast.error(`Saving course ${newCourse.title} failed`);
     }
   };
 
@@ -80,10 +83,12 @@ export default function Courses() {
     try {
       const course = await coursesApi.editCourse(editedCourse);
       handleCourseUpdate(course);
+      toast.success(`Course: ${editedCourse.title} updated successfully!`);
     } catch (error) {
       console.error(
-        `Editing course ${JSON.stringify(editedCourse)} failed for ${error}`,
+        `Updating course ${JSON.stringify(editedCourse)} failed for ${error}`,
       );
+      toast.error(`Updating course ${editedCourse.title} failed`);
     }
   };
 
@@ -91,8 +96,9 @@ export default function Courses() {
     try {
       await coursesApi.enrollInCourse(course.id);
       handleCourseUpdate({ ...course, is_enrolled: true });
-    } catch {
-      console.error(`Un-enrollment in course ${course.name} failed`);
+    } catch (error) {
+      console.error(`Enrollment in course ${course.title} failed for ${error}`);
+      toast.error(`Enrollment in course ${course.title} failed`);
     }
   };
 
@@ -100,8 +106,9 @@ export default function Courses() {
     try {
       await coursesApi.unEnrollInCourse(course.id);
       handleCourseUpdate({ ...course, is_enrolled: false });
-    } catch {
-      console.error(`Un-enrollment in course ${course.name} failed`);
+    } catch (error) {
+      console.error(`Un-enrollment in course ${course.title} failed for ${error}`);
+      toast.error(`Un-enrollment in course ${course.title} failed`);
     }
   };
 
