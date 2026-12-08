@@ -2,4 +2,9 @@ cd frontend/fathom-lms
 npx lint-staged
 cd ../..
 
-backend/main-venv/Scripts/pre-commit.exe run
+if [ -x backend/main-venv/bin/python ]; then
+  venv_python=backend/main-venv/bin/python
+else
+  venv_python=backend/main-venv/Scripts/python.exe
+fi
+"$venv_python" -m pre_commit run
