@@ -5,15 +5,11 @@ import { DARK_TEXT } from "../../../constants";
 import CourseEdit from "../CourseEdit/CourseEdit";
 
 export default function CourseAdd({
-  dummyCourse,
   isEditing,
-  setEditingId,
-  handleCourseAdd,
+  onEdit,
+  onSave,
+  onCancel,
 }) {
-  const setIsEditing = (active = true) => {
-    setEditingId(active ? dummyCourse.id : null);
-  };
-
   return (
     <>
       <div
@@ -25,15 +21,15 @@ export default function CourseAdd({
           <div className={styles.editContainer}>
             <CourseEdit
               initialCourse={{ title: "", description: "" }}
-              isEditing={isEditing}
-              setIsEditing={setIsEditing}
-              handleCourseChange={handleCourseAdd}
+              onEdit={onEdit}
+              onSave={onSave}
+              onCancel={onCancel}
             />
           </div>
         ) : (
           <div
             className={styles.addContainer}
-            onClick={() => setIsEditing(true)}
+            onClick={() => onEdit()}
           >
             <div className={styles.contentContainer}>
               <ControlPoint

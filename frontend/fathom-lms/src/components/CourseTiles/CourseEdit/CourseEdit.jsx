@@ -5,9 +5,8 @@ import TeacherActions from "../TeacherActions/TeacherActions";
 
 export default function CourseEdit({
   initialCourse: { id, title, description },
-  isEditing,
-  setIsEditing,
-  handleCourseChange,
+  onSave,
+  onCancel,
 }) {
   const [course, setCourse] = useState({ title, description });
 
@@ -16,21 +15,14 @@ export default function CourseEdit({
     description: false,
   });
 
-  const handleOnEdit = () => {
-    setIsEditing();
-  };
-
   const handleSave = () => {
     if (validateForm()) {
-      handleCourseChange({ id, ...course });
-      setCourse({ title, description });
-      setIsEditing(false);
+      onSave({ id, ...course });
     }
   };
 
   const handleCancel = () => {
-    setCourse({ title, description });
-    setIsEditing(false);
+    onCancel();
   };
 
   const validateForm = () => {
@@ -97,11 +89,10 @@ export default function CourseEdit({
         />
       </div>
       <TeacherActions
-        course={course}
-        isEditing={isEditing}
-        setIsEditing={handleOnEdit}
-        handleSave={handleSave}
-        handleCancel={handleCancel}
+        isEditing={true}
+        onEdit={null}
+        onSave={handleSave}
+        onCancel={handleCancel}
       />
     </div>
   );

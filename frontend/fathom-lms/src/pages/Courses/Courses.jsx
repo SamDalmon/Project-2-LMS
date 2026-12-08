@@ -8,18 +8,20 @@ import DualSwitch from "../../components/DualSwitch";
 import { useAuth } from "../../context/AuthContext";
 import { coursesApi } from "../../api/coursesApi";
 import { isRequestCanceled } from "../../api/apiClient";
+import CourseEdit from "../../components/CourseTiles/CourseEdit/CourseEdit";
 
 export default function Courses() {
   const { user } = useAuth();
+  const userActive = user.status === "ACTIVE";
   const canAddEdit =
     user.permissions.includes("course_create") &&
-    user.permissions.includes("course_update");
+    user.permissions.includes("course_update") &&
+    userActive;
   const canEnroll =
     user.permissions.includes("course_enroll") &&
     user.permissions.includes("course_un-enroll");
-  const userActive = user.status === "ACTIVE";
   const [dualSwitchAlignment, setDualSwitchAlignment] = useState("left");
-  const [editingId, setEditingId] = useState();
+  const [editingId, setEditingId] = useState(null);
   const [allCourses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -58,7 +60,7 @@ export default function Courses() {
     return () => controller.abort();
   }, []);
 
-  const handleCourseUpdate = (updatedCourse) => {
+  const updateCourses = (updatedCourse) => {
     setCourses((prevCourses) => {
       return prevCourses.map((course) => {
         return course.id === updatedCourse.id ? updatedCourse : course;
@@ -66,10 +68,13 @@ export default function Courses() {
     });
   };
 
-  const handleCourseAdd = async (newCourse) => {
+  const handleAdd = async (newCourse) => {
     try {
       const addedCourse = await coursesApi.addCourse(newCourse);
-      setCourses([...allCourses, addedCourse]);
+      setCourses(prevCourses => {
+        return [...prevCourses, addedCourse]
+      });
+      setEditingId(null);
       toast.success(`New course: ${newCourse.title} saved!`)
     } catch (error) {
       console.error(
@@ -79,10 +84,11 @@ export default function Courses() {
     }
   };
 
-  const handleCourseEdit = async (editedCourse) => {
+  const handleUpdate = async (editedCourse) => {
     try {
       const course = await coursesApi.editCourse(editedCourse);
-      handleCourseUpdate(course);
+      updateCourses(course);
+      setEditingId(null);
       toast.success(`Course: ${editedCourse.title} updated successfully!`);
     } catch (error) {
       console.error(
@@ -95,17 +101,17 @@ export default function Courses() {
   const handleEnroll = async (course) => {
     try {
       await coursesApi.enrollInCourse(course.id);
-      handleCourseUpdate({ ...course, is_enrolled: true });
+      updateCourses({ ...course, is_enrolled: true });
     } catch (error) {
       console.error(`Enrollment in course ${course.title} failed for ${error}`);
       toast.error(`Enrollment in course ${course.title} failed`);
     }
   };
 
-  const handleUnEnroll = async (course) => {
+  const handleUnenroll = async (course) => {
     try {
       await coursesApi.unEnrollInCourse(course.id);
-      handleCourseUpdate({ ...course, is_enrolled: false });
+      updateCourses({ ...course, is_enrolled: false });
     } catch (error) {
       console.error(`Un-enrollment in course ${course.title} failed for ${error}`);
       toast.error(`Un-enrollment in course ${course.title} failed`);
@@ -130,28 +136,34 @@ export default function Courses() {
       <MainLayout
         content={
           <div className={styles.courses}>
-            {canAddEdit && userActive && (
+            {canAddEdit && (
               <CourseAdd
-                dummyCourse={{ id: PLACEHOLDER_ID, title: "", description: "" }}
                 isEditing={editingId === PLACEHOLDER_ID}
-                setEditingId={setEditingId}
-                handleCourseAdd={handleCourseAdd}
+                onEdit={() => setEditingId(PLACEHOLDER_ID)}
+                onSave={handleAdd}
+                onCancel={() => setEditingId(null)}
               />
             )}
-            {displayCourses.map((course) => (
-              <CourseTile
-                key={course.id}
-                course={course}
-                canEdit={canAddEdit}
-                canEnroll={canEnroll}
-                userActive={userActive}
-                isEditing={editingId === course.id}
-                setEditingId={setEditingId}
-                handleCourseEdit={handleCourseEdit}
-                handleEnroll={handleEnroll}
-                handleUnEnroll={handleUnEnroll}
-              />
-            ))}
+            {displayCourses.map((course) => 
+              (canAddEdit && editingId === course.id) ? (
+                <CourseEdit 
+                  key={course.id}
+                  initialCourse={course}
+                  onSave={handleUpdate}
+                  onCancel={() => setEditingId(null)}
+                />
+              ) : (
+                <CourseTile
+                  key={course.id}
+                  course={course}
+                  canEdit={canAddEdit}
+                  canEnroll={canEnroll && (userActive || course.is_enrolled)}
+                  onEdit={() => setEditingId(course.id)}
+                  onEnroll={handleEnroll}
+                  onUnenroll={handleUnenroll}
+                />
+              )
+            )}
           </div>
         }
       />
