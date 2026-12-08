@@ -163,8 +163,6 @@ run in ```/fathom-lms```
 # TODOs
 * make account info not show in signin/sign up screens
 * add in an error boundary
-* edd error message system
-* stop new course being added on api fail
 
 # Future Improvements 
 
