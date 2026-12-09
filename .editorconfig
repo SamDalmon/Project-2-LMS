@@ -1,0 +1,19 @@
+# https://editorconfig.org
+root = true
+
+# Defaults: match Prettier (frontend) and the repo's LF line endings
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Python: match Ruff's formatter (backend/pyproject.toml)
+[*.py]
+indent_size = 4
+
+# Markdown: two trailing spaces can be an intentional line break
+[*.md]
+trim_trailing_whitespace = false
