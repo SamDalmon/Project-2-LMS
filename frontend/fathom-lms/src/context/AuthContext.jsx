@@ -2,10 +2,11 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { AuthContext } from "./AuthContext";
 import { authApi } from "../api/authApi";
 import { isRequestCanceled } from "../api/apiClient";
+import { hasSessionHint } from "../api/sessionHint";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(hasSessionHint);
 
   const handleAuthResponse = (response) => {
     if (response.user) {
@@ -69,6 +70,9 @@ export function AuthProvider({ children }) {
   );
 
   useEffect(() => {
+    if (!hasSessionHint()) {
+      return;
+    }
     const controller = new AbortController();
     let active = true;
     const requestId = ++latestRequest.current;
