@@ -43,7 +43,10 @@ run in ```/fathom-lms```
 # How to start
 
 **Frontend** (run in ```/fathom-lms```)
-* Run Local: ```npm run dev```
+* Run Build: ```npm run build```
+* Run server
+  * Dev: ```npm run dev```
+  * Preview: ```npm run preview```
 * Local Host: ```http://localhost:5173/```
 
 **Backend** (run in ```/backend```, after completing [Project Setup](#project-setup))
