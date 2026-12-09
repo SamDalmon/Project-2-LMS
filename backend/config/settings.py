@@ -62,6 +62,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "users.middleware.SessionHintCookieMiddleware",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
@@ -118,6 +119,9 @@ REST_AUTH = {
     "USER_DETAILS_SERIALIZER": "users.serializers.UserSerializer",
 }
 
+# Readable (non-httpOnly) cookie that mirrors the refresh cookie's lifetime, so the
+# frontend can tell it's logged out without calling the API. Holds no token.
+AUTH_SESSION_HINT_COOKIE = "my-app-logged-in"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
