@@ -46,7 +46,7 @@ indent-width = 4
 [tool.ruff.lint]
 # E/W: pycodestyle, F: Pyflakes, I: isort, UP: pyupgrade, DJ: flake8-django
 select = ["E", "W", "F", "I", "UP", "DJ"]
-ignore = [ES01]
+ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["config"]
