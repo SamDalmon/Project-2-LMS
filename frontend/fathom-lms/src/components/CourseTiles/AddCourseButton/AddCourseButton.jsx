@@ -2,14 +2,9 @@ import styles from "./AddCourseButton.module.css";
 import { ControlPoint } from "@mui/icons-material";
 import { DARK_TEXT } from "../../../constants";
 
-export default function AddCourseButton({
-  onAdd,
-}) {
+export default function AddCourseButton({ onAdd }) {
   return (
-    <button
-      className={styles.mainContainer}
-      onClick={onAdd}
-    >
+    <button className={styles.mainContainer} onClick={onAdd}>
       <div className={styles.contentContainer}>
         <ControlPoint
           sx={{

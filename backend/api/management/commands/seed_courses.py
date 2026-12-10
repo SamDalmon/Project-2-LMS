@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from django.db import transaction
 
 from ...models import Course
 
@@ -15,15 +16,24 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         created_count = 0
 
-        for data in SEED_COURSES:
-            course = Course.objects.create(
-                title=data["title"], description=data["description"]
+        with transaction.atomic():
+            for data in SEED_COURSES:
+                if Course.objects.filter(title=data["title"]).exists():
+                    self.stdout.write(
+                        self.style.WARNING(
+                            f"Course with title {data["title"]} already exists. -- Skipped"
+                        )
+                    )
+                    continue
+
+                course = Course.objects.create(
+                    title=data["title"], description=data["description"]
+                )
+
+                created_count += 1
+
+                self.stdout.write(self.style.SUCCESS(f"Created course: {course.title}"))
+
+            self.stdout.write(
+                self.style.SUCCESS(f"\nDone! Created {created_count} new course(s).")
             )
-
-            created_count += 1
-
-            self.stdout.write(self.style.SUCCESS(f"Created course: {course.title}"))
-
-        self.stdout.write(
-            self.style.SUCCESS(f"\nDone! Created {created_count} new course(s).")
-        )

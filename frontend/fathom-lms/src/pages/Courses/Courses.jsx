@@ -71,11 +71,11 @@ export default function Courses() {
   const handleAdd = async (newCourse) => {
     try {
       const addedCourse = await coursesApi.addCourse(newCourse);
-      setCourses(prevCourses => {
-        return [...prevCourses, addedCourse]
+      setCourses((prevCourses) => {
+        return [...prevCourses, addedCourse];
       });
       setEditingId(null);
-      toast.success(`New course: ${newCourse.title} saved!`)
+      toast.success(`New course: ${newCourse.title} saved!`);
     } catch (error) {
       console.error(
         `Saving course ${JSON.stringify(newCourse)} failed for ${error}`,
@@ -113,7 +113,9 @@ export default function Courses() {
       await coursesApi.unEnrollInCourse(course.id);
       updateCourses({ ...course, is_enrolled: false });
     } catch (error) {
-      console.error(`Un-enrollment in course ${course.title} failed for ${error}`);
+      console.error(
+        `Un-enrollment in course ${course.title} failed for ${error}`,
+      );
       toast.error(`Un-enrollment in course ${course.title} failed`);
     }
   };
@@ -136,22 +138,21 @@ export default function Courses() {
       <MainLayout
         content={
           <div className={styles.courses}>
-            {canAddEdit && ( editingId === NEW_COURSE_ID ? (
-              <CourseEdit 
-                key={NEW_COURSE_ID}
-                isNew
-                initialCourse={{ title: "", description: ""}}
-                onSave={handleAdd}
-                onCancel={() => setEditingId(null)}
-              />
-            ) : (
-              <AddCourseButton
-                onAdd={() => setEditingId(NEW_COURSE_ID)}
-              />
-            ))}
-            {displayCourses.map((course) => 
-              (canAddEdit && editingId === course.id) ? (
-                <CourseEdit 
+            {canAddEdit &&
+              (editingId === NEW_COURSE_ID ? (
+                <CourseEdit
+                  key={NEW_COURSE_ID}
+                  isNew
+                  initialCourse={{ title: "", description: "" }}
+                  onSave={handleAdd}
+                  onCancel={() => setEditingId(null)}
+                />
+              ) : (
+                <AddCourseButton onAdd={() => setEditingId(NEW_COURSE_ID)} />
+              ))}
+            {displayCourses.map((course) =>
+              canAddEdit && editingId === course.id ? (
+                <CourseEdit
                   key={course.id}
                   initialCourse={course}
                   onSave={handleUpdate}
@@ -167,7 +168,7 @@ export default function Courses() {
                   onEnroll={handleEnroll}
                   onUnenroll={handleUnenroll}
                 />
-              )
+              ),
             )}
           </div>
         }

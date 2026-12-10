@@ -5,6 +5,10 @@ To provide a secure system
 * for Students to look at courses and enroll
 * for Teachers to manage courses
 
+## Deployed URL
+**Frontend:** `https://project-2-lms-q502.onrender.com`
+**Backend:** `https://project-2-lms-backend.onrender.com`
+
 # Technologies used
 
 **Frontend** 
@@ -220,8 +224,9 @@ None of these are used by the frontend.
 
 ## Maintenance
 * Make some of the terminology more consistent
-* make semi colons use more consistent
-* remove repeated or unused constants
+* Make semi colons use more consistent
+* Remove repeated or unused constants
 
 ## Features
-* allow teachers to assign them selves to courses, and only allow them to edit their courses
+* Allow teachers to assign them selves to courses, and only allow them to edit their courses
+* Add delete function for courses and users 

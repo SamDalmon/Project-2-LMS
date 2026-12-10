@@ -3,7 +3,7 @@ import CourseEdit from "./CourseEdit";
 
 describe("CourseEdit", () => {
   it("renders CourseEdit for editing teacher", () => {
-    const id = 1
+    const id = 1;
     const title = "This is the Course Title";
     const description = "This is the Course Description";
 
@@ -25,4 +25,4 @@ describe("CourseEdit", () => {
     expect(screen.getByText("Cancel")).toBeInTheDocument();
     expect(screen.queryByText("Edit")).not.toBeInTheDocument();
   });
-}) 
+});
