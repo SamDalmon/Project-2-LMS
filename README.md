@@ -129,38 +129,88 @@ run in ```/backend``` with main-venv activated
 
 ```
 
-## Api Endpoints
-/api/   rest_framework.routers.APIRootView      api:api-root
-/api/<drf_format_suffix:format> rest_framework.routers.APIRootView      api:api-root
-/api/courses    api.views.CourseListCreateView  api:course-list-create
-/api/courses/<int:pk>   api.views.CourseDetailView      api:course-detail
-/api/courses/<pk>/enroll/       api.views.EnrollmentActionViewSet       api:enrollment-actions-enroll
-/api/courses/<pk>/enroll\.<format>/     api.views.EnrollmentActionViewSet       api:enrollment-actions-enroll
-/api/courses/<pk>/unenroll/     api.views.EnrollmentActionViewSet       api:enrollment-actions-unenroll
-/api/courses/<pk>/unenroll\.<format>/   api.views.EnrollmentActionViewSet       api:enrollment-actions-unenroll
-/api/me/courses api.views.EnrolledCoursesView   api:user-courses
-/api/users/     rest_framework.routers.APIRootView      users:api-root
-/api/users/     users.views.UserViewSet users:users-list
-/api/users/<drf_format_suffix:format>   rest_framework.routers.APIRootView      users:api-root
-/api/users/<pk>/        users.views.UserViewSet users:users-detail
-/api/users/<pk>/approve/        users.views.UserViewSet users:users-approve
-/api/users/<pk>/approve\.<format>/      users.views.UserViewSet users:users-approve
-/api/users/<pk>/reject/ users.views.UserViewSet users:users-reject
-/api/users/<pk>/reject\.<format>/       users.views.UserViewSet users:users-reject
-/api/users/<pk>\.<format>/      users.views.UserViewSet users:users-detail
-/api/users/\.<format>/  users.views.UserViewSet users:users-list
-/api/users/auth/login/  dj_rest_auth.views.LoginView    users:rest_login
-/api/users/auth/logout/ dj_rest_auth.views.LogoutView   users:rest_logout
-/api/users/auth/password/change/        dj_rest_auth.views.PasswordChangeView   users:rest_password_change
-/api/users/auth/password/reset/ dj_rest_auth.views.PasswordResetView    users:rest_password_reset
-/api/users/auth/password/reset/confirm/ dj_rest_auth.views.PasswordResetConfirmView     users:rest_password_reset_confirm
-/api/users/auth/registration/student    users.views.StudentRegisterView users:student-register
-/api/users/auth/registration/teacher    users.views.TeacherRegisterView users:teacher-register
-/api/users/auth/token/refresh/  dj_rest_auth.jwt_auth.RefreshViewWithCookieSupport      users:token_refresh
-/api/users/auth/token/verify/   rest_framework_simplejwt.views.TokenVerifyView  users:token_verify
-/api/users/auth/user/   dj_rest_auth.views.UserDetailsView      users:rest_user_details
-/api/users/constants    users.views.UserConstantsView   users:user-constants
-/api/users/permissions  users.views.UserPermissionsView users:user-permissions
+## API Endpoints
+
+All endpoints are served from the backend at [`http://localhost:8000`](http://localhost:8000) (the frontend reads this from `VITE_API_BASE_URL`).
+
+**How authentication works**
+* Signing in or registering sets two HttpOnly JWT cookies: `my-app-auth` (access token) and `my-refresh-token` (refresh token).
+* The frontend sends these cookies on every request (`withCredentials: true` in [apiClient.js](frontend/fathom-lms/src/api/apiClient.js)).
+* If a request returns `401`, the frontend calls `token/refresh` once and retries the original request. If the refresh fails, the user is sent to `/sign-in`.
+
+**Access levels used in the tables**
+* **Public** - no sign-in needed.
+* **Signed in** - a valid access token is needed.
+* **Active** - signed in, and the account's `status` is `Active`. Teacher accounts start as `Pending` until an admin approves them.
+* **Permission names** (e.g. *Course create*) come from the role permission matrix in [roles.py](backend/users/roles.py):
+  * **Admin** - full access, including *Manage users*.
+  * **Teacher** - create, read, update and delete courses.
+  * **Student** - read courses, enroll and unenroll.
+
+The **Frontend** column names the function in [frontend/fathom-lms/src/api/](frontend/fathom-lms/src/api/) that calls the endpoint. A dash means the frontend doesn't use it yet.
+
+### Authentication (dj-rest-auth)
+These routes come from `dj_rest_auth.urls`, mounted at `/api/users/auth/`. Their paths work with or without a trailing slash.
+
+| Method | Endpoint | Description | Access | Frontend |
+| --- | --- | --- | --- | --- |
+| POST | `/api/users/auth/login/` | Sign in with `username` and `password`. Sets the JWT cookies. Uses the custom `GatedLoginSerializer`, which blocks rejected accounts. | Public | `authApi.signIn` |
+| POST | `/api/users/auth/logout/` | Sign out and clear the JWT cookies. | Public | `authApi.signOut` |
+| GET | `/api/users/auth/user/` | Get the signed-in user's details (`pk`, `username`, `email`, `first_name`, `last_name`, `role`, `permissions`, `status`), using the custom `UserSerializer`. | Signed in | `authApi.getCurrentUser` |
+| PUT / PATCH | `/api/users/auth/user/` | Update the signed-in user's details. | Signed in | - |
+| POST | `/api/users/auth/token/refresh/` | Get a new access token from the refresh cookie. | Public (needs refresh cookie) | `apiClient` 401 interceptor |
+| POST | `/api/users/auth/token/verify/` | Check that a token is valid. | Public | - |
+| POST | `/api/users/auth/password/change/` | Change the signed-in user's password. | Signed in | - |
+| POST | `/api/users/auth/password/reset/` | Send a password reset email. No email backend is configured in `settings.py` yet, so this isn't usable as-is. | Public | - |
+| POST | `/api/users/auth/password/reset/confirm/` | Set a new password using the uid and token from the reset email. | Public | - |
+
+### Registration (custom, built on dj-rest-auth)
+These are project views (`users.views`) that extend dj-rest-auth's `RegisterView`. They are not part of `dj_rest_auth.urls`. Both take `username`, `email`, `password1`, `password2`, `first_name` and `last_name`, create the user, assign the role and set the JWT cookies.
+
+| Method | Endpoint | Description | Access | Frontend |
+| --- | --- | --- | --- | --- |
+| POST | `/api/users/auth/registration/student` | Register a Student. The account is `Active` straight away. | Public | `authApi.studentSignUp` |
+| POST | `/api/users/auth/registration/teacher` | Register a Teacher. The account starts as `Pending` until an admin approves it. | Public | `authApi.teacherSignUp` |
+
+### Users
+Defined in [backend/users/urls.py](backend/users/urls.py). The `/api/users/` routes come from `UserViewSet`, which needs **Active** and the *Manage users* permission (Admin only).
+
+| Method | Endpoint | Description | Access | Frontend |
+| --- | --- | --- | --- | --- |
+| GET | `/api/users/` | List all users. | Active + *Manage users* | `usersApi.getAllUsers` |
+| POST | `/api/users/` | Create a user. | Active + *Manage users* | - |
+| GET | `/api/users/<pk>/` | Get one user. | Active + *Manage users* | - |
+| PUT | `/api/users/<pk>/` | Replace a user's details. | Active + *Manage users* | `usersApi.updateUser` |
+| PATCH | `/api/users/<pk>/` | Update part of a user's details. | Active + *Manage users* | - |
+| DELETE | `/api/users/<pk>/` | Delete a user. | Active + *Manage users* | - |
+| POST | `/api/users/<pk>/approve/` | Approve a pending user (`Pending` → `Active`). Returns `400` if the user isn't pending. | Active + *Manage users* | `usersApi.approveUser` |
+| POST | `/api/users/<pk>/reject/` | Reject a pending user (`Pending` → `Rejected`). Returns `400` if the user isn't pending. | Active + *Manage users* | `usersApi.rejectUser` |
+| GET | `/api/users/permissions` | Get the signed-in user's `username`, `roles` and `permissions`. | Active | - |
+| GET | `/api/users/constants` | Get the shared constants (`MODEL_ACTIONS`, `CRUD_ACTIONS`, `ROLES`, `MODELS`). | Active | - |
+
+### Courses and enrollments
+Defined in [backend/api/urls.py](backend/api/urls.py).
+
+| Method | Endpoint | Description | Access | Frontend |
+| --- | --- | --- | --- | --- |
+| GET | `/api/courses/` | List all courses. Each course includes `is_enrolled` for the signed-in user. | Signed in | `coursesApi.getAllCourses` |
+| POST | `/api/courses/` | Create a course (`title`, `description`). | Active + *Course create* | `coursesApi.addCourse` |
+| GET | `/api/courses/<pk>` | Get one course. | Active | - |
+| PUT | `/api/courses/<pk>` | Replace a course. | Active + *Course create* | `coursesApi.editCourse` |
+| PATCH | `/api/courses/<pk>` | Update part of a course. Only checks **Active**, with no course permission. | Active | - |
+| DELETE | `/api/courses/<pk>` | Delete a course. | Active + *Course delete* | - |
+| POST | `/api/courses/<pk>/enroll/` | Enroll the signed-in user in a course. Returns `400` if already enrolled. | Active + *Course enroll* | `coursesApi.enrollInCourse` |
+| DELETE | `/api/courses/<pk>/unenroll/` | Unenroll the signed-in user from a course. Returns `404` if not enrolled. | Active + *Course unenroll* | `coursesApi.unEnrollInCourse` |
+| GET | `/api/me/courses` | List the courses the signed-in user is enrolled in. | Active | - |
+
+Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes (`/api/courses/`, `.../enroll/`, `.../unenroll/`) need one.
+
+### Other routes
+None of these are used by the frontend.
+* `/api/` - Django REST Framework's browsable API root.
+* `.<format>` suffixes - router-generated routes also accept a format suffix, e.g. `/api/users/<pk>.json/`.
+* `/admin/` - Django admin site.
+* `/accounts/` - django-allauth's HTML account pages. They're installed because dj-rest-auth's registration depends on allauth.
 
 # Future Improvements 
 
