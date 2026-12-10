@@ -8,17 +8,15 @@ import Button from "@mui/material/Button";
 
 export default function TeacherActions({
   isEditing,
-  setIsEditing,
-  handleSave,
-  handleCancel,
+  onEdit,
+  onSave,
+  onCancel,
 }) {
   const buttonStyles = {
     flex: 1,
     maxWidth: "30%",
     minWidth: "max-content",
   };
-
-  const onEdit = () => setIsEditing(true);
 
   return (
     <>
@@ -29,7 +27,7 @@ export default function TeacherActions({
               id="cancel-button"
               variant="contained"
               sx={{ ...buttonStyles, ...{ backgroundColor: BUTTON_GREY } }}
-              onClick={handleCancel}
+              onClick={onCancel}
             >
               Cancel
             </Button>
@@ -37,7 +35,7 @@ export default function TeacherActions({
               id="save-button"
               variant="contained"
               sx={{ ...buttonStyles, ...{ backgroundColor: PRIMARY_THEME } }}
-              onClick={handleSave}
+              onClick={onSave}
             >
               Save
             </Button>

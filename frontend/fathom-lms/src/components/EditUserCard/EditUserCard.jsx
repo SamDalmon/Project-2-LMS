@@ -5,8 +5,8 @@ import { Stack, Button, TextField } from "@mui/material";
 
 export default function EditUserCard({
   initialUser,
-  handleSave,
-  handleCancel,
+  onSave,
+  onCancel,
   isCurrentUser,
 }) {
   const [user, setUser] = useState(initialUser);
@@ -16,16 +16,14 @@ export default function EditUserCard({
     Object.fromEntries(Object.keys(user).map((key) => [key, false])),
   );
 
-  const onSave = () => {
+  const handleSave = () => {
     if (validateForm()) {
-      handleSave(user);
-      setUser(initialUser);
+      onSave(user);
     }
   };
 
-  const onCancel = () => {
-    handleCancel();
-    setUser(initialUser);
+  const handleCancel = () => {
+    onCancel();
   };
 
   const validateForm = () => {
@@ -111,7 +109,7 @@ export default function EditUserCard({
       >
         <Button
           id="save-button"
-          onClick={onSave}
+          onClick={handleSave}
           variant="contained"
           sx={{ backgroundColor: "var(--primary-theme)" }}
         >
@@ -119,7 +117,7 @@ export default function EditUserCard({
         </Button>
         <Button
           id="cancel-button"
-          onClick={onCancel}
+          onClick={handleCancel}
           variant="contained"
           sx={{ backgroundColor: "var(--button-grey)" }}
         >

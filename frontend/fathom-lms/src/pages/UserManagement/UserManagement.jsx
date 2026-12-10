@@ -1,4 +1,5 @@
 import styles from "./UserManagement.module.css";
+import { toast } from "sonner";
 import UserCard from "../../components/UserCard/UserCard";
 import EditUserCard from "../../components/EditUserCard/EditUserCard";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
@@ -12,7 +13,7 @@ export default function UserManagement() {
   const currentUserId = user.pk;
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [editingId, setEditingId] = useState("");
+  const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function UserManagement() {
 
     fetchUsers();
 
-    return () => controller.abort;
+    return () => controller.abort();
   }, []);
 
   const handleUserUpdate = (updatedUser) => {
@@ -55,6 +56,7 @@ export default function UserManagement() {
       console.error(
         `Approving user ${user.first_name} ${user.last_name} failed for ${error}`,
       );
+      toast.error(`Approving user ${user.first_name} ${user.last_name} failed`);
     }
   };
 
@@ -66,28 +68,29 @@ export default function UserManagement() {
       console.error(
         `Rejecting user ${user.first_name} ${user.last_name} failed for ${error}`,
       );
+      toast.error(`Rejecting user ${user.first_name} ${user.last_name} failed`);
     }
   };
 
   const handleUserEdit = async (updatedUser) => {
-    console.log(JSON.stringify(updatedUser));
     try {
       await usersApi.updateUser(updatedUser);
       handleUserUpdate(updatedUser);
-      setEditingId("");
+      setEditingId(null);
+      if (updatedUser.pk === user.pk) {
+        fetchCurrentUser();
+      }
+      toast.success(`Updating user ${updatedUser.username} succeeded`);
     } catch (error) {
       console.error(`Editing user ${updatedUser.username} failed for ${error}`);
-    }
-
-    if (updatedUser.pk === user.pk) {
-      fetchCurrentUser();
+      toast.error(`Editing user ${updatedUser.username} failed`);
     }
   };
 
-  const handleCancel = () => setEditingId("");
+  const handleCancel = () => setEditingId(null);
 
   if (loading) return <h2>Loading Users...</h2>;
-  if (error) return <h2>Error: {error}</h2>;
+  if (error) return <h2>Error: {error.message}</h2>;
 
   return (
     <MainLayout
@@ -98,17 +101,17 @@ export default function UserManagement() {
               <UserCard
                 key={user.pk}
                 user={user}
-                setEditingId={setEditingId}
-                handleApprove={handleApprove}
-                handleReject={handleReject}
+                onEdit={() => setEditingId(user.pk)}
+                onApprove={handleApprove}
+                onReject={handleReject}
                 isCurrentUser={currentUserId === user.pk}
               />
             ) : (
               <EditUserCard
                 key={user.pk}
                 initialUser={user}
-                handleSave={handleUserEdit}
-                handleCancel={handleCancel}
+                onSave={handleUserEdit}
+                onCancel={handleCancel}
                 isCurrentUser={currentUserId === user.pk}
               />
             ),

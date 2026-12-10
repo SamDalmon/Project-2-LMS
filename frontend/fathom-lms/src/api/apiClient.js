@@ -1,4 +1,5 @@
 import axios from "axios";
+import { clearSessionHint, hasSessionHint } from "./sessionHint";
 
 const isLogging = false;
 
@@ -37,6 +38,13 @@ const processQueue = (error) => {
   failedQueue = [];
 };
 
+const endSession = (originalRequest) => {
+  clearSessionHint();
+  if (!originalRequest.url.includes("/auth/user")) {
+    onLogoutCallback();
+  }
+};
+
 apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -50,6 +58,10 @@ apiClient.interceptors.response.use(
     }
 
     if (error.response?.status === 401 && !originalRequest._retry) {
+      if (!hasSessionHint()) {
+        endSession(originalRequest);
+        return Promise.reject(error);
+      }
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -69,9 +81,7 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
-        if (!originalRequest.url.includes("/auth/user")) {
-          onLogoutCallback();
-        }
+        endSession(originalRequest);
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

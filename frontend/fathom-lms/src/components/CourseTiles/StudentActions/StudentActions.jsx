@@ -1,21 +1,17 @@
 import { PRIMARY_THEME, SECONDARY_THEME } from "../../../constants";
 import Button from "@mui/material/Button";
 
-export default function StudentActions({
-  isEnrolled,
-  handleEnroll,
-  handleUnEnroll,
-}) {
+export default function StudentActions({ isEnrolled, onEnroll, onUnenroll }) {
   const buttonStyles = {
     width: "30%",
     minWidth: "max-content",
   };
 
-  const onClick = async () => {
+  const handleClick = async () => {
     if (isEnrolled) {
-      handleUnEnroll();
+      onUnenroll();
     } else {
-      handleEnroll();
+      onEnroll();
     }
   };
 
@@ -26,7 +22,7 @@ export default function StudentActions({
           id="unenroll-button"
           variant="contained"
           sx={{ ...buttonStyles, ...{ backgroundColor: SECONDARY_THEME } }}
-          onClick={onClick}
+          onClick={handleClick}
         >
           Unenroll
         </Button>
@@ -35,7 +31,7 @@ export default function StudentActions({
           id="enroll-button"
           variant="contained"
           sx={{ ...buttonStyles, ...{ backgroundColor: PRIMARY_THEME } }}
-          onClick={onClick}
+          onClick={handleClick}
         >
           Enroll
         </Button>

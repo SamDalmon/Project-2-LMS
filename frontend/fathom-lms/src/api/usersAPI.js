@@ -3,8 +3,8 @@ import apiClient, { logResponse } from "./apiClient";
 const prefix = "/api/users/";
 
 export const usersApi = {
-  getAllUsers: async () => {
-    const response = await apiClient.get(prefix);
+  getAllUsers: async (signal) => {
+    const response = await apiClient.get(prefix, { signal });
     logResponse(response);
 
     return response.data;

@@ -37,6 +37,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "ruff",
+  "pre-commit",
 ]
 
 [tool.setuptools.packages.find]
@@ -45,6 +46,7 @@ include = ["api*", "config*", "users*"]
 [tool.ruff]
 target-version = "py312"
 extend-exclude = ["*/migrations/*"]
+indent-width = 4
 
 [tool.ruff.lint]
 # E/W: pycodestyle, F: Pyflakes, I: isort, UP: pyupgrade, DJ: flake8-django
@@ -56,6 +58,9 @@ known-first-party = ["config"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/admin.py" = ["F401"]
+
+[tool.ruff.format]
+indent-style = "space"
 
 [tool.djlint]
 profile = "django"

@@ -43,7 +43,10 @@ run in ```/fathom-lms```
 # How to start
 
 **Frontend** (run in ```/fathom-lms```)
-* Run Local: ```npm run dev```
+* Run Build: ```npm run build```
+* Run server
+  * Dev: ```npm run dev```
+  * Preview: ```npm run preview```
 * Local Host: ```http://localhost:5173/```
 
 **Backend** (run in ```/backend```, after completing [Project Setup](#project-setup))
@@ -162,11 +165,7 @@ run in ```/fathom-lms```
 
 # TODOs
 * make account info not show in signin/sign up screens
-* make the signin page the entry point for the app
 * add in an error boundary
-* edd error message system
-* fix add Course tile Text inputs to stretch full width
-* stop new course being added on api fail
 
 # Future Improvements 
 
