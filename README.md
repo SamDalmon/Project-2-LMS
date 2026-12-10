@@ -5,6 +5,10 @@ To provide a secure system
 * for Students to look at courses and enroll
 * for Teachers to manage courses
 
+## Deployed URL
+**Frontend:** `https://project-2-lms-q502.onrender.com`
+**Backend:** `https://project-2-lms-backend.onrender.com`
+
 # Technologies used
 
 **Frontend** 
@@ -164,15 +168,16 @@ run in ```/fathom-lms```
 /api/users/permissions  users.views.UserPermissionsView users:user-permissions
 
 # TODOs
-* make account info not show in signin/sign up screens
-* add in an error boundary
+* Make account info not show in signin/sign up screen
+* fix render deployment on reload
 
 # Future Improvements 
 
 ## Maintenance
 * Make some of the terminology more consistent
-* make semi colons use more consistent
-* remove repeated or unused constants
+* Make semi colons use more consistent
+* Remove repeated or unused constants
 
 ## Features
-* allow teachers to assign them selves to courses, and only allow them to edit their courses
+* Allow teachers to assign them selves to courses, and only allow them to edit their courses
+* Add delete function for courses and users 
