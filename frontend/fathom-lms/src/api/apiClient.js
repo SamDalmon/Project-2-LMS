@@ -2,8 +2,11 @@ import axios from "axios";
 
 const isLogging = false;
 
+const baseURL =
+  import.meta.env.VITE_BACKEND_API_BASE_URL || "http://localhost:8000/";
+
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/",
+  baseURL,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
@@ -16,7 +19,7 @@ let onLogoutCallback = () => {
 };
 
 export const refreshClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/",
+  baseURL,
   withCredentials: true,
 });
 
