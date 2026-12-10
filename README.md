@@ -101,15 +101,11 @@ run in ```/backend``` with main-venv activated
   erDiagram
     courses ||--o{ course_enrollments : has
     users ||--o{ course_enrollments : has
-    users }o--|| roles : has
-    roles ||--o{ role_permissions : has
-    permissions ||--o{ role_permissions : has
-    
 
     courses {
       **Type** **Name**
       uuid id PK
-      string name
+      string title
       string description
     }
 
@@ -120,32 +116,15 @@ run in ```/backend``` with main-venv activated
       uuid user_id FK
     }
     
-    users {
+    users["users (dj-rest-auth)"] {
       **Type** **Name**
       uuid id PK
       string username
-      string password_hash
-     uuid role_id FK
-    }
-
-    roles {
-      **Type** **Name**
-      int id PK
-      string name
-    }
-
-    permissions {
-      **Type** **Name**
-      int id PK
-      string permission_string
-      string description
-    }
-
-    role_permissions {
-      **Type** **Name**
-      int id PK
-      int role_id FK
-      int permission_id FK
+      string password1
+      string password1
+      string email
+      string first_name
+      string last_name
     }
 
 ```
