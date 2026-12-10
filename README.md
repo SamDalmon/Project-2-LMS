@@ -9,20 +9,52 @@ To provide a secure system
 
 **Frontend** 
 * **Framework**: ReactJS
+* **Build Tool**: Vite
+* **API Client**: Axios 
 * **Linting**: ESLint
 * **Formatting**: Prettier
+* **UI Libraries**:
+  * **Material UI** - Input boxes, Buttons, Options Menu
+  * **Sonner** - Toast
 
 **Backend** 
 * **Framework**: Django
+* **API Framework**: Django REST Freamework
 * **Authentication**: dj-rest-auth
 * **User Roles**: django-role-permissions
 * **Linting and Formatting**: Ruff 
+* **Database**: SQLite  
 
-**Database**: SQLite  
+# Contents
+1. [Frontend](#frontend)
+2. [Backend](#backend)
+3. [Future Improvements](#future-improvements)
 
-# Project Setup
+# Frontend
 
-## Backend
+## Initial Setup
+run in ```/frontend/fathom-lms```
+1. ```npm install```
+
+## How to start
+
+run in ```/frontend/fathom-lms```
+* Run Build: ```npm run build```
+* Run server
+  * Dev: ```npm run dev```
+  * Preview: ```npm run preview```
+* Local Host: [```http://localhost:5173/```](http://localhost:5173/)
+
+## Testing
+run in ```/frontend/fathom-lms```
+* ```npx vitest``` to run all tests
+* ```npx vitest path/to/file.test.jsx``` to test singular file
+
+
+
+# Backend
+
+## Initial Setup
 Requires **Python 3.13+**. Run in ```/backend```
 1. Create the venv
     * macOS: ```python3 -m venv main-venv```
@@ -36,40 +68,35 @@ Requires **Python 3.13+**. Run in ```/backend```
 4. Set up the database: ```python manage.py migrate```
 5. (VS Code) Run **Python: Select Interpreter** from the Command Palette and choose ```backend/main-venv```. VS Code remembers this per workspace and activates the venv in new terminals.
 
-## Frontend
-run in ```/fathom-lms```
-1. ```npm install```
+## How to start
 
-# How to start
-
-**Frontend** (run in ```/fathom-lms```)
-* Run Build: ```npm run build```
-* Run server
-  * Dev: ```npm run dev```
-  * Preview: ```npm run preview```
-* Local Host: ```http://localhost:5173/```
-
-**Backend** (run in ```/backend```, after completing [Project Setup](#project-setup))
+run in ```/backend```, after completing [Initial setup](#initial-setup-1)
 * Activate the venv (skip if VS Code already did): see Project Setup step 2
 * Run Local: ```python manage.py runserver```
-* Local Host: ```http://127.0.0.1:8000/```
+* Local Host:[```http://127.0.0.1:8000/```](http://127.0.0.1:8000/)
 
-# If theres a database schema change
+## Usefull Commands
+
+### Database migrations 
+run in ```/backend``` with main-venv activated
 1. ```python manage.py makemigrations```
 2. ```python manage.py migrate```
 
-# Testing
+### Database seeding
+run in ```/backend``` with main-venv activated
 
-## Backend
-* Activate the venv (skip if VS Code already did): see Project Setup step 2
+Use template: ```python manage.py {command_name}```
+
+* **seed_users** - seeds the data base with a user from each role and status
+* **seed_pending_teachers {num}** - Seeds a specified number of pending teachers
+* **seed_courses** - seeds a list of demo courses
+
+## Testing
+run in ```/backend``` with main-venv activated
 * ```python manage.py test``` to run all tests
 * ```python manage.py test {appName}``` to test a specific app
 
-## Frontend
-* ```npx vitest``` to run all tests
-* ```npx vitest path/to/file.test.jsx``` to test singular file
-
-# Database Structure
+## Data Structure
 ```mermaid
   erDiagram
     courses ||--o{ course_enrollments : has
@@ -120,17 +147,10 @@ run in ```/fathom-lms```
       int role_id FK
       int permission_id FK
     }
-    
+
 ```
 
-# Available Backend Commands
-
-**To Run Commands** - From inside of main-venv: ```python manage.py {command_name}```
-* **seed_users** - seeds the data base with a user from each role and status
-* **seed_pending_teachers {num}** - Seeds a specified number of pending teachers
-* **seed_courses** - seeds a list of demo courses
-
-# Api Endpoints
+## Api Endpoints
 /api/   rest_framework.routers.APIRootView      api:api-root
 /api/<drf_format_suffix:format> rest_framework.routers.APIRootView      api:api-root
 /api/courses    api.views.CourseListCreateView  api:course-list-create
@@ -163,11 +183,11 @@ run in ```/fathom-lms```
 /api/users/constants    users.views.UserConstantsView   users:user-constants
 /api/users/permissions  users.views.UserPermissionsView users:user-permissions
 
-# TODOs
+# Future Improvements 
+
+## TODOs
 * make account info not show in signin/sign up screens
 * add in an error boundary
-
-# Future Improvements 
 
 ## Maintenance
 * Make some of the terminology more consistent
