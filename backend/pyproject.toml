@@ -27,6 +27,11 @@ dependencies = [
   "requests>=2.34.2",
   "sqlparse>=0.6.1",
   "urllib3>=2.8.0",
+  "python-dotenv>=1.0.0",
+  "gunicorn>=27.0.1",
+  "psycopg2-binary>=2.9.13",
+  "dj_database_url>=3.1.2",
+  "whitenoise>=6.12.0"
 ]
 
 [project.optional-dependencies]
@@ -44,6 +49,7 @@ extend-exclude = ["*/migrations/*"]
 [tool.ruff.lint]
 # E/W: pycodestyle, F: Pyflakes, I: isort, UP: pyupgrade, DJ: flake8-django
 select = ["E", "W", "F", "I", "UP", "DJ"]
+ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["config"]
