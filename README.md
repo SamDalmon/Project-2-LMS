@@ -31,7 +31,9 @@ To provide a secure system
 
 # Contents
 1. [Frontend](#frontend)
+   1. [Wireframes](#wireframes)
 2. [Backend](#backend)
+   1. [Api Endpoints](#api-endpoints)
 3. [Future Improvements](#future-improvements)
 
 # Frontend
@@ -54,7 +56,26 @@ run in ```/frontend/fathom-lms```
 * ```npx vitest``` to run all tests
 * ```npx vitest path/to/file.test.jsx``` to test singular file
 
+## Wireframes
+**UI Design Tool:** [Figma](https://www.figma.com/)
 
+### Sign In
+![Sign In Page](./assets/frontend-wireframes/sign-in-page.png)
+
+### Student Sign Up
+![Student Sign Up Page](./assets/frontend-wireframes/student-signup.png)
+
+### Teacher Sign Up
+![Teacher Sign Up Page](./assets/frontend-wireframes/teacher-signup.png)
+
+### Courses - Student
+![Courses Dashboard - Student](./assets/frontend-wireframes/course-dashboard-student.png)
+
+### Courses - Teacher/Admin
+![Courses Dashboard - Teacher/Admin](./assets/frontend-wireframes/course-dashboard-admin.png)
+
+### User Management
+![User Management Dashboard](./assets/frontend-wireframes/user-management.png)
 
 # Backend
 
@@ -129,6 +150,7 @@ run in ```/backend``` with main-venv activated
       string email
       string first_name
       string last_name
+      string status
     }
 
 ```
@@ -220,7 +242,7 @@ None of these are used by the frontend.
 
 ## TODOs
 * make account info not show in signin/sign up screens
-* add in an error boundary
+* make refreshing work for deployed application
 
 ## Maintenance
 * Make some of the terminology more consistent
