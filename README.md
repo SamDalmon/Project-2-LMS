@@ -5,9 +5,23 @@ To provide a secure system
 * For Students to look at courses and enroll
 * For Teachers to manage courses
 
-## Deployed URL
-**Frontend:** `https://project-2-lms-q502.onrender.com`\
-**Backend:** `https://project-2-lms-backend.onrender.com`
+## Deployment
+**Host Site:** Render.  \
+**Frontend URL:** `https://project-2-lms-q502.onrender.com`  \
+**Backend URL:** `https://project-2-lms-backend.onrender.com`
+
+### Render setup
+The frontend calls the API on its own host (`/api/...`), and the static site forwards those calls to the backend. That keeps the login cookies first-party, so they survive a page refresh and work in browsers that block third-party cookies.
+
+**Frontend static site → Redirects/Rewrites** (first match wins, so keep this order):
+
+| # | Source | Destination | Action |
+|---|---|---|---|
+| 1 | `/api/*` | `https://project-2-lms-backend.onrender.com/api/*` | Rewrite |
+| 2 | `/*` | `/index.html` | Rewrite |
+
+**Frontend static site → Environment:** `VITE_BACKEND_API_BASE_URL=/`. Vite builds this into the JS, so a change needs a new deploy.
+
 
 # Technologies used
 
@@ -277,7 +291,6 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 
 ## TODOs
 * make account info not show in signin/sign up screens
-* make refreshing work for deployed application
 * make errors more apperent for Sign In/up if the API isn't avaliable
 
 ## Maintenance
