@@ -39,7 +39,9 @@ const router = createBrowserRouter(
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/courses" element={<Courses />} />
-          <Route path="/user-management" element={<UserManagement />} />
+          <Route element={<ProtectedRoute requiredPermissions="user_manage" />}>
+            <Route path="/user-management" element={<UserManagement />} />
+          </Route>
         </Route>
         <Route path="*" element={<Navigate to="/sign-in" replace />} />
       </Route>
