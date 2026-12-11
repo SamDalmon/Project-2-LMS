@@ -30,6 +30,7 @@ class SessionHintCookieMiddleware:
             expires=refreshCookie["expires"] or None,
             httponly=False,
             samesite=settings.REST_AUTH["JWT_AUTH_SAMESITE"],
+            secure=settings.REST_AUTH["JWT_AUTH_SECURE"],
             domain=settings.REST_AUTH.get("JWT_AUTH_COOKIE_DOMAIN"),
         )
 

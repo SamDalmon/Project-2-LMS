@@ -42,6 +42,17 @@ class SessionHintCookieTests(TestCase):
             hintCookie["expires"], response.cookies[self.refreshCookieName]["expires"]
         )
 
+    def test_hint_cookie_has_same_security_flags_as_auth_cookies(self):
+        response = self.login()
+
+        hintCookie = response.cookies[self.hintCookieName]
+        self.assertEqual(
+            bool(hintCookie["secure"]), settings.REST_AUTH["JWT_AUTH_SECURE"]
+        )
+        self.assertEqual(
+            hintCookie["samesite"], settings.REST_AUTH["JWT_AUTH_SAMESITE"]
+        )
+
     def test_failed_login_does_not_set_hint_cookie(self):
         response = self.login(password="wrong password")
 
