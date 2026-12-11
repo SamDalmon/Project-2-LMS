@@ -134,7 +134,7 @@ REST_AUTH = {
     "JWT_AUTH_REFRESH_COOKIE": "my-refresh-token",
     "JWT_AUTH_HTTPONLY": True,
     "JWT_AUTH_RETURN_EXPIRATION": True,
-    "JWT_AUTH_SAMESITE": "None",  # Use "None" if React and Django are on different domains (requires HTTPS)
+    "JWT_AUTH_SAMESITE": "Lax",  # Use "None" if React and Django are on different domains (requires HTTPS)
     "JWT_AUTH_SECURE": True,  # Set to False only during local HTTP development
     "USER_DETAILS_SERIALIZER": "users.serializers.UserSerializer",
 }
