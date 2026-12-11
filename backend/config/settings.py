@@ -28,7 +28,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = []
 render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
@@ -77,17 +77,15 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOWED_ORIGINS = []
 
-frontendUrls = os.environ.get("FRONTEND_URLS")
+LOCAL_FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
 
+frontend_urls = os.environ.get("FRONTEND_URLS", "")
+configured_origins = [
+    url.strip().rstrip("/") for url in frontend_urls.split(",") if url.strip()
+]
 
-if frontendUrls:
-    CORS_ALLOWED_ORIGINS += [
-        url.strip().rstrip("/") for url in frontendUrls.split(",") if url.strip()
-    ]
-else:
-    CORS_ALLOWED_ORIGINS += ["http://127.0.0.1:5173", "http://localhost:5173"]
+CORS_ALLOWED_ORIGINS = configured_origins or LOCAL_FRONTEND_ORIGINS
 
 ROOT_URLCONF = "config.urls"
 
