@@ -2,11 +2,11 @@
 
 ## Purpose
 To provide a secure system
-* for Students to look at courses and enroll
-* for Teachers to manage courses
+* For Students to look at courses and enroll
+* For Teachers to manage courses
 
 ## Deployed URL
-**Frontend:** `https://project-2-lms-q502.onrender.com`
+**Frontend:** `https://project-2-lms-q502.onrender.com`\
 **Backend:** `https://project-2-lms-backend.onrender.com`
 
 # Technologies used
@@ -30,11 +30,14 @@ To provide a secure system
 * **Database**: SQLite  
 
 # Contents
-1. [Frontend](#frontend)
-   1. [Wireframes](#wireframes)
-2. [Backend](#backend)
-   1. [Api Endpoints](#api-endpoints)
-3. [Future Improvements](#future-improvements)
+* [Frontend](#frontend)
+   * [Wireframes](#wireframes)
+* [Backend](#backend)
+   * [Api Endpoints](#api-endpoints)
+* [Future Improvements](#future-improvements)
+
+---
+---
 
 # Frontend
 
@@ -57,25 +60,61 @@ run in ```/frontend/fathom-lms```
 * ```npx vitest path/to/file.test.jsx``` to test singular file
 
 ## Wireframes
-**UI Design Tool:** [Figma](https://www.figma.com/)
+**UI Design Tool:** Figma
+| Screen | Route | Access | Roles |
+| --- | --- | --- | --- | 
+| Sign In | /sign-in | Public | All |
+| Student Sign Up | /student-sign-up | Public | All |
+| Teacher Sign Up | /teacher-sign-up | Public | All |
+| Courses | /courses | Signed in | All |
+| User Management | /user-management | Signed in | Admin
 
-### Sign In
+
+### Sign In ( /sign-in )
+* Users can Sign in using their username and password
+* Users can navigate to the Teacher/Student Sign up pages 
+
 ![Sign In Page](./assets/frontend-wireframes/sign-in-page.png)
 
-### Student Sign Up
+### Sign Up Screens
+* Users can Sign up using their username, password, email, first name, and last name
+* Users can navigate back to the sign in screen or the other sign up screen
+
+#### Student ( /student-sign-up )
 ![Student Sign Up Page](./assets/frontend-wireframes/student-signup.png)
 
-### Teacher Sign Up
+#### Teacher ( /teacher-sign-up )
 ![Teacher Sign Up Page](./assets/frontend-wireframes/teacher-signup.png)
 
-### Courses - Student
+### Courses ( /courses )
+* Users can sign out in the user options menu
+* Users can see avaliable courses
+
+#### Student
+* Students can **enroll** and **unenroll** from the avaliable courses
+* Students can see courses they are enrolled in
+
 ![Courses Dashboard - Student](./assets/frontend-wireframes/course-dashboard-student.png)
 
-### Courses - Teacher/Admin
+#### Teacher/Admin
+* Teachers and Admins can **add** and **edit** courses
+* Admins can access the **User Management** from the user option menu
+
 ![Courses Dashboard - Teacher/Admin](./assets/frontend-wireframes/course-dashboard-admin.png)
 
-### User Management
+### User Management ( /user-management )
+* Admins can **Approve** or **Reject** pending teachers memberships
+* Admins can **Edit** user information
+* Admins can easily navigate back to the courses page
+* Users status is color coded as follows
+  * **Green:** Active
+  * **Yellow:** Pending
+  * **Red:** Rejected
+  
 ![User Management Dashboard](./assets/frontend-wireframes/user-management.png)
+
+---
+---
 
 # Backend
 
@@ -231,18 +270,15 @@ Defined in [backend/api/urls.py](backend/api/urls.py).
 
 Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes (`/api/courses/`, `.../enroll/`, `.../unenroll/`) need one.
 
-### Other routes
-None of these are used by the frontend.
-* `/api/` - Django REST Framework's browsable API root.
-* `.<format>` suffixes - router-generated routes also accept a format suffix, e.g. `/api/users/<pk>.json/`.
-* `/admin/` - Django admin site.
-* `/accounts/` - django-allauth's HTML account pages. They're installed because dj-rest-auth's registration depends on allauth.
+---
+---
 
 # Future Improvements 
 
 ## TODOs
 * make account info not show in signin/sign up screens
 * make refreshing work for deployed application
+* make errors more apperent for Sign In/up if the API isn't avaliable
 
 ## Maintenance
 * Make some of the terminology more consistent
