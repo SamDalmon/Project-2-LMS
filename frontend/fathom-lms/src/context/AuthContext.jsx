@@ -130,6 +130,7 @@ export function AuthProvider({ children }) {
         studentSignUp,
         fetchCurrentUser: fetchUser,
         logout,
+        loading,
       }}
     >
       {!loading ? children : <h2>Loading User Info...</h2>}

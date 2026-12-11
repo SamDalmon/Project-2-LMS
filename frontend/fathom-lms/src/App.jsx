@@ -14,6 +14,7 @@ import TeacherSignUp from "./pages/TeacherSignUp/TeacherSignUp";
 import Courses from "./pages/Courses/Courses";
 import UserManagement from "./pages/UserManagement/UserManagement";
 import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
 import { Toaster } from "sonner";
 
 function ErrorFallBack({ error, resetErrorBoundary }) {
@@ -31,9 +32,11 @@ const router = createBrowserRouter(
     <Route path="/" element={<Root />} errorElement={<RouteError />}>
       <Route errorElement={<RouteError />}>
         <Route index element={<Navigate to="sign-in" />} />
-        <Route path="/sign-in" element={<SignIn />} />
-        <Route path="/student-sign-up" element={<StudentSignUp />} />
-        <Route path="/teacher-sign-up" element={<TeacherSignUp />} />
+        <Route element={<PublicRoute />}>
+          <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/student-sign-up" element={<StudentSignUp />} />
+          <Route path="/teacher-sign-up" element={<TeacherSignUp />} />
+        </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/courses" element={<Courses />} />
           <Route path="/user-management" element={<UserManagement />} />
