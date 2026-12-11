@@ -12,12 +12,13 @@ export default function ProtectedRoute({ requiredPermissions }) {
     return <Navigate to="/sign-in" replace />;
   }
 
-  if (requiredPermissions)
+  if (requiredPermissions) {
     return user.permissions.includes(requiredPermissions) ? (
       <Outlet />
     ) : (
       <Navigate to="/courses" replace />
     );
+  }
 
   return <Outlet />;
 }
