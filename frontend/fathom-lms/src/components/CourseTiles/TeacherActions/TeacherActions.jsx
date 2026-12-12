@@ -1,5 +1,6 @@
 import styles from "./TeacherActions.module.css";
 import Button from "@mui/material/Button";
+import DeleteConfirmationButton from "../../DeleteConfirmationButton";
 
 export default function TeacherActions({
   isEditing,
@@ -12,6 +13,7 @@ export default function TeacherActions({
     flex: 1,
     maxWidth: "30%",
     minWidth: "max-content",
+    color: "white",
   };
 
   return (
@@ -44,17 +46,19 @@ export default function TeacherActions({
           </>
         ) : (
           <>
-            <Button
-              id="delete-button"
-              variant="contained"
-              sx={{
+            <DeleteConfirmationButton
+              deleteSx={{
                 ...buttonStyles,
                 ...{ backgroundColor: "var(--delete-button-red)" },
               }}
-              onClick={onDelete}
-            >
-              Delete
-            </Button>
+              cancelSx={{
+                ...buttonStyles,
+                ...{ backgroundColor: "var(--button-grey)" },
+              }}
+              title="Delete course?"
+              description="Are you sure you want to delete this course?"
+              onConfirm={onDelete}
+            />
             <Button
               id="edit-button"
               variant="contained"
