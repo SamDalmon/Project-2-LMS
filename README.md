@@ -290,7 +290,6 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 # Future Improvements 
 
 ## TODOs
-* make account info not show in signin/sign up screens
 * make errors more apperent for Sign In/up if the API isn't avaliable
 
 ## Maintenance
@@ -300,5 +299,4 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 
 ## Features
 * Allow teachers to assign them selves to courses, and only allow them to edit their courses
-* Add delete function for courses and users 
 * Add soft delete (archive) function for courses
