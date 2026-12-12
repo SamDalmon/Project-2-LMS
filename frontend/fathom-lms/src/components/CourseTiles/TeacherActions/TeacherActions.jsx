@@ -1,14 +1,10 @@
 import styles from "./TeacherActions.module.css";
-import {
-  PRIMARY_THEME,
-  SECONDARY_THEME,
-  BUTTON_GREY,
-} from "../../../constants";
 import Button from "@mui/material/Button";
 
 export default function TeacherActions({
   isEditing,
   onEdit,
+  onDelete,
   onSave,
   onCancel,
 }) {
@@ -26,7 +22,10 @@ export default function TeacherActions({
             <Button
               id="cancel-button"
               variant="contained"
-              sx={{ ...buttonStyles, ...{ backgroundColor: BUTTON_GREY } }}
+              sx={{
+                ...buttonStyles,
+                ...{ backgroundColor: "var(--button-grey)" },
+              }}
               onClick={onCancel}
             >
               Cancel
@@ -34,21 +33,40 @@ export default function TeacherActions({
             <Button
               id="save-button"
               variant="contained"
-              sx={{ ...buttonStyles, ...{ backgroundColor: PRIMARY_THEME } }}
+              sx={{
+                ...buttonStyles,
+                ...{ backgroundColor: "var(--primary-theme)" },
+              }}
               onClick={onSave}
             >
               Save
             </Button>
           </>
         ) : (
-          <Button
-            id="edit-button"
-            variant="contained"
-            sx={{ ...buttonStyles, ...{ backgroundColor: SECONDARY_THEME } }}
-            onClick={onEdit}
-          >
-            Edit
-          </Button>
+          <>
+            <Button
+              id="delete-button"
+              variant="contained"
+              sx={{
+                ...buttonStyles,
+                ...{ backgroundColor: "var(--delete-button-red)" },
+              }}
+              onClick={onDelete}
+            >
+              Delete
+            </Button>
+            <Button
+              id="edit-button"
+              variant="contained"
+              sx={{
+                ...buttonStyles,
+                ...{ backgroundColor: "var(--secondary-theme)" },
+              }}
+              onClick={onEdit}
+            >
+              Edit
+            </Button>
+          </>
         )}
       </div>
     </>

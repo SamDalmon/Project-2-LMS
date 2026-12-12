@@ -24,6 +24,13 @@ export const coursesApi = {
     return response.data;
   },
 
+  deleteCourse: async (courseId) => {
+    const response = await apiClient.delete(`${prefix}${courseId}`);
+    logResponse(response);
+
+    return response.data;
+  },
+
   enrollInCourse: async (courseId) => {
     const response = await apiClient.post(`${prefix}${courseId}/enroll/`);
     logResponse(response);

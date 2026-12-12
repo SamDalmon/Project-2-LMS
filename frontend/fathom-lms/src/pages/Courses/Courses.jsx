@@ -98,6 +98,21 @@ export default function Courses() {
     }
   };
 
+  const handleDelete = async (deleteCourse) => {
+    try {
+      await coursesApi.deleteCourse(deleteCourse.id);
+      setCourses((prevCourses) => {
+        return prevCourses.filter((course) => course.id !== deleteCourse.id);
+      });
+      toast.success(`${deleteCourse.title} deleted successfully!`);
+    } catch (error) {
+      console.error(
+        `Course ${deleteCourse.title} failed to be deleted for ${error}!`,
+      );
+      toast.error(`Course ${deleteCourse.title} failed to be deleted!`);
+    }
+  };
+
   const handleEnroll = async (course) => {
     try {
       await coursesApi.enrollInCourse(course.id);
@@ -165,6 +180,7 @@ export default function Courses() {
                   canEdit={canAddEdit}
                   canEnroll={canEnroll && (userActive || course.is_enrolled)}
                   onEdit={() => setEditingId(course.id)}
+                  onDelete={() => handleDelete(course)}
                   onEnroll={handleEnroll}
                   onUnenroll={handleUnenroll}
                 />

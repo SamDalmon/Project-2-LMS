@@ -9,6 +9,7 @@ export default function CourseTile({
   canEdit,
   canEnroll,
   onEdit,
+  onDelete,
   onEnroll,
   onUnenroll,
 }) {
@@ -27,6 +28,7 @@ export default function CourseTile({
           <TeacherActions
             isEditing={false}
             onEdit={onEdit}
+            onDelete={onDelete}
             onSave={null}
             onCancel={null}
           />
