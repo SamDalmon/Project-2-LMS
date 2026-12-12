@@ -2,10 +2,12 @@ import styles from "./UserCard.module.css";
 import React from "react";
 import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button } from "@mui/material";
+import DeleteConfirmationButton from "../DeleteConfirmationButton";
 
 export default function UserCard({
   user,
   onEdit,
+  onDelete,
   onApprove,
   onReject,
   isCurrentUser,
@@ -13,7 +15,7 @@ export default function UserCard({
   const userInfo = {
     username: user.username,
     email: user.email,
-    name: `${user.first_name} ${user.last_name}`,
+    fullName: `${user.first_name} ${user.last_name}`,
     role: user.role,
   };
 
@@ -79,16 +81,31 @@ export default function UserCard({
           </>
         )}
         {user.status !== "PENDING" && (
-          <Button
-            id="edit-button"
-            onClick={onEdit}
-            variant="contained"
-            sx={{
-              backgroundColor: "var(--button-grey)",
-            }}
-          >
-            Edit
-          </Button>
+          <>
+            <Button
+              id="edit-button"
+              onClick={onEdit}
+              variant="contained"
+              sx={{
+                backgroundColor: "var(--button-grey)",
+              }}
+            >
+              Edit
+            </Button>
+            <DeleteConfirmationButton
+              deleteSx={{
+                color: "white",
+                backgroundColor: "var(--delete-button-red)",
+              }}
+              cancelSx={{
+                color: "white",
+                backgroundColor: "var(--button-grey)",
+              }}
+              title={`Delete User ${userInfo.fullName}?`}
+              description={`Are you sure you want to delete the user ${userInfo.fullName}?`}
+              onConfirm={onDelete}
+            />
+          </>
         )}
       </Stack>
     </div>

@@ -33,4 +33,11 @@ export const usersApi = {
 
     return response.data;
   },
+
+  deleteUser: async (userId) => {
+    const response = await apiClient.delete(`${prefix}${userId}/`);
+    logResponse(response);
+
+    return response.data;
+  },
 };

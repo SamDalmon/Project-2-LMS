@@ -89,6 +89,20 @@ export default function UserManagement() {
 
   const handleCancel = () => setEditingId(null);
 
+  const handleDelete = async (deleteUser) => {
+    const fullName = `${deleteUser.first_name} ${deleteUser.lastname}`;
+    try {
+      await usersApi.deleteUser(deleteUser.pk);
+      setUsers((prevUsers) => {
+        return prevUsers.filter((user) => user.pk !== deleteUser.pk);
+      });
+      toast.success(`User ${fullName} has been deleted successfully!`);
+    } catch (error) {
+      console.error(`User ${fullName} failed to be deleted for ${error}!`);
+      toast.error(`User ${fullName} failed to be deleted!`);
+    }
+  };
+
   if (loading) return <h2>Loading Users...</h2>;
   if (error) return <h2>Error: {error.message}</h2>;
 
@@ -102,6 +116,7 @@ export default function UserManagement() {
                 key={user.pk}
                 user={user}
                 onEdit={() => setEditingId(user.pk)}
+                onDelete={() => handleDelete(user)}
                 onApprove={handleApprove}
                 onReject={handleReject}
                 isCurrentUser={currentUserId === user.pk}
