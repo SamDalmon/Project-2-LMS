@@ -28,10 +28,11 @@ export function AuthProvider({ children }) {
     return handleAuthResponse(response);
   }, []);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (success) => {
     const response = await authApi.signOut();
-    console.log(`Logout: ${response.json}`);
-
+    if (success) {
+      console.log(`Logout: ${response.json}`);
+    }
     setUser(null);
   }, []);
 

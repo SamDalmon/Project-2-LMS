@@ -290,8 +290,8 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 # Future Improvements 
 
 ## TODOs
-* make account info not show in signin/sign up screens
 * make errors more apperent for Sign In/up if the API isn't avaliable
+* make sign out still work even if the api isn't connected
 
 ## Maintenance
 * Make some of the terminology more consistent
