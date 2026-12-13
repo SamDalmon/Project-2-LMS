@@ -6,6 +6,7 @@ const prefix = "/api/users/auth";
 export const authApi = {
   signIn: async (username, password) => {
     const data = { username, password };
+    let loadingToast = toast.loading("Signing In...");
     try {
       const response = await apiClient.post(`${prefix}/login`, data);
       logResponse(response);
@@ -19,6 +20,8 @@ export const authApi = {
       toast.error(`Unexpected Error while Signing in`);
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
       return null;
+    } finally {
+      toast.dismiss(loadingToast);
     }
   },
 
@@ -26,7 +29,7 @@ export const authApi = {
     try {
       const response = await apiClient.post(`${prefix}/logout`);
       logResponse(response);
-      toast.error(`Sign out successful`);
+      toast.success(`Sign out successful`);
       return true;
     } catch (error) {
       toast.error(`Unexpected Error while Signing out`);
@@ -41,6 +44,7 @@ export const authApi = {
       password1: signUpFields.password,
       password2: signUpFields.password,
     };
+    let loadingToast = toast.loading("Signing Up...");
     try {
       const response = await apiClient.post(
         `${prefix}/registration/student`,
@@ -57,6 +61,8 @@ export const authApi = {
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
       toast.error(`Unexpected Error while Signing up for Student`);
       return null;
+    } finally {
+      toast.dismiss(loadingToast);
     }
   },
 
@@ -66,6 +72,7 @@ export const authApi = {
       password1: signUpFields.password,
       password2: signUpFields.password,
     };
+    let loadingToast = toast.loading("Signing Up...");
     try {
       const response = await apiClient.post(
         `${prefix}/registration/teacher`,
@@ -82,6 +89,8 @@ export const authApi = {
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
       toast.error(`Unexpected Error while Signing up for Teacher`);
       return null;
+    } finally {
+      toast.dismiss(loadingToast);
     }
   },
 
