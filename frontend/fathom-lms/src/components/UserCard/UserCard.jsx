@@ -92,19 +92,21 @@ export default function UserCard({
             >
               Edit
             </Button>
-            <DeleteConfirmationButton
-              deleteSx={{
-                color: "white",
-                backgroundColor: "var(--delete-button-red)",
-              }}
-              cancelSx={{
-                color: "white",
-                backgroundColor: "var(--button-grey)",
-              }}
-              title={`Delete User ${userInfo.fullName}?`}
-              description={`Are you sure you want to delete the user ${userInfo.fullName}?`}
-              onConfirm={onDelete}
-            />
+            {!isCurrentUser && (
+              <DeleteConfirmationButton
+                deleteSx={{
+                  color: "white",
+                  backgroundColor: "var(--delete-button-red)",
+                }}
+                cancelSx={{
+                  color: "white",
+                  backgroundColor: "var(--button-grey)",
+                }}
+                title={`Delete User ${userInfo.fullName}?`}
+                description={`Are you sure you want to delete the user ${userInfo.fullName}?`}
+                onConfirm={onDelete}
+              />
+            )}
           </>
         )}
       </Stack>
