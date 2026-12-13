@@ -1,4 +1,5 @@
 import apiClient, { logResponse, isClientError } from "./apiClient";
+import { toast } from "sonner";
 
 const prefix = "/api/users/auth";
 
@@ -15,16 +16,23 @@ export const authApi = {
           return error.response.data;
         }
       }
+      toast.error(`Unexpected Error while Signing in`);
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
       return null;
     }
   },
 
   signOut: async () => {
-    const response = await apiClient.post(`${prefix}/logout`);
-    logResponse(response);
-
-    return response.data;
+    try {
+      const response = await apiClient.post(`${prefix}/logout`);
+      logResponse(response);
+      toast.error(`Sign out successful`);
+      return true;
+    } catch (error) {
+      toast.error(`Unexpected Error while Signing out`);
+      console.error(`Unexpected error: ${JSON.stringify(error)}`);
+      return false;
+    }
   },
 
   studentSignUp: async (signUpFields) => {
@@ -47,6 +55,7 @@ export const authApi = {
         }
       }
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
+      toast.error(`Unexpected Error while Signing up for Student`);
       return null;
     }
   },
@@ -71,6 +80,7 @@ export const authApi = {
         }
       }
       console.error(`Unexpected error: ${JSON.stringify(error)}`);
+      toast.error(`Unexpected Error while Signing up for Teacher`);
       return null;
     }
   },
