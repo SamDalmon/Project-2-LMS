@@ -15,17 +15,8 @@ import Courses from "./pages/Courses/Courses";
 import UserManagement from "./pages/UserManagement/UserManagement";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
+import ErrorFallBack from "./components/ErrorFallBack/ErrorFallBack";
 import { Toaster } from "sonner";
-
-function ErrorFallBack({ error, resetErrorBoundary }) {
-  return (
-    <div role="alert">
-      <h3>Something went wrong:</h3>
-      <pre>{error?.message ?? String(error)}</pre>
-      <button onClick={resetErrorBoundary}>Try again</button>
-    </div>
-  );
-}
 
 const router = createBrowserRouter(
   createRoutesFromElements(
