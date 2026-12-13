@@ -98,7 +98,7 @@ export default function UserManagement() {
   const handleCancel = () => setEditingId(null);
 
   const handleDelete = async (deleteUser) => {
-    const fullName = `${deleteUser.first_name} ${deleteUser.lastname}`;
+    const fullName = `${deleteUser.first_name} ${deleteUser.last_name}`;
     try {
       await usersApi.deleteUser(deleteUser.pk);
       setUsers((prevUsers) => {
