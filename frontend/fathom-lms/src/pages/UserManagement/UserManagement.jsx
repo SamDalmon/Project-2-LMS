@@ -33,6 +33,14 @@ export default function UserManagement() {
       } finally {
         setLoading(false);
       }
+
+      //Put current user at start of users list
+      if (users[0].pk !== currentUserId) {
+        const userPos = users.findIndex((user) => user.pk === currentUserId);
+        setUsers((prevUsers) => {
+          prevUsers.unshift(users.splice(userPos, 1)[0]);
+        });
+      }
     }
 
     fetchUsers();
