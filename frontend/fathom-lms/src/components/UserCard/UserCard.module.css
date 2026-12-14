@@ -30,6 +30,23 @@
   padding: 10px;
 }
 
+.accountIcon {
+  border: 3px solid transparent;
+  border-radius: 100%;
+}
+
+.statusActive {
+  border-color: var(--active-green);
+}
+
+.statusPending {
+  border-color: var(--pending-yellow);
+}
+
+.statusRejected {
+  border-color: var(--rejected-red);
+}
+
 .userInfoContainer {
   margin: 0;
   margin-left: 10px;

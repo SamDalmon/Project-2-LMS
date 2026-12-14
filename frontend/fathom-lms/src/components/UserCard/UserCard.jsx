@@ -4,6 +4,13 @@ import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button } from "@mui/material";
 import DeleteConfirmationButton from "../DeleteConfirmationButton";
 import { usePendingAction } from "../../hooks/usePendingAction";
+import { USER_STATUS } from "../../constants";
+
+const STATUS_ICON_CLASS = {
+  [USER_STATUS.ACTIVE]: styles.statusActive,
+  [USER_STATUS.PENDING]: styles.statusPending,
+  [USER_STATUS.REJECTED]: styles.statusRejected,
+};
 
 export default function UserCard({
   user,
@@ -26,30 +33,14 @@ export default function UserCard({
   const handleReject = () => reject(user);
   const handleApprove = () => approve(user);
 
-  let iconColor = undefined;
-
-  switch (user.status) {
-    case "ACTIVE":
-      iconColor = "#59ff59";
-      break;
-    case "PENDING":
-      iconColor = "#f7e300";
-      break;
-    case "REJECTED":
-      iconColor = "#ff1c1c";
-      break;
-  }
+  const statusIconClass = STATUS_ICON_CLASS[user.status] ?? "";
 
   return (
     <div className={styles.cardContainer}>
       <div className={styles.accountIconContainer}>
         <AccountCircle
-          className={styles.accountIcon}
-          sx={{
-            fontSize: "50px",
-            border: `3px solid ${iconColor}`,
-            borderRadius: "100%",
-          }}
+          className={`${styles.accountIcon} ${statusIconClass}`}
+          sx={{ fontSize: "50px" }}
         />
         {isCurrentUser && <p>(You)</p>}
       </div>
@@ -67,7 +58,7 @@ export default function UserCard({
         direction="column"
         sx={{ width: "90px" }}
       >
-        {user.status === "PENDING" && (
+        {user.status === USER_STATUS.PENDING && (
           <>
             <Button
               id="approve-button"
@@ -91,7 +82,7 @@ export default function UserCard({
             </Button>
           </>
         )}
-        {user.status !== "PENDING" && (
+        {user.status !== USER_STATUS.PENDING && (
           <>
             <Button
               id="edit-button"

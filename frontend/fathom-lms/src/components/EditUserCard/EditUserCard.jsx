@@ -3,6 +3,13 @@ import { useState } from "react";
 import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button, TextField } from "@mui/material";
 import { usePendingAction } from "@/hooks/usePendingAction";
+import { USER_STATUS } from "../../constants";
+
+const STATUS_ICON_CLASS = {
+  [USER_STATUS.ACTIVE]: styles.statusActive,
+  [USER_STATUS.PENDING]: styles.statusPending,
+  [USER_STATUS.REJECTED]: styles.statusRejected,
+};
 
 export default function EditUserCard({
   initialUser,
@@ -54,30 +61,14 @@ export default function EditUserCard({
     }
   };
 
-  let iconColor = undefined;
-
-  switch (user.status) {
-    case "ACTIVE":
-      iconColor = "#59ff59";
-      break;
-    case "PENDING":
-      iconColor = "#f7e300";
-      break;
-    case "REJECTED":
-      iconColor = "#ff1c1c";
-      break;
-  }
+  const statusIconClass = STATUS_ICON_CLASS[user.status] ?? "";
 
   return (
     <div className={styles.cardContainer}>
       <div className={styles.accountIconContainer}>
         <AccountCircle
-          className={styles.accountIcon}
-          sx={{
-            fontSize: "50px",
-            border: `3px solid ${iconColor}`,
-            borderRadius: "100%",
-          }}
+          className={`${styles.accountIcon} ${statusIconClass}`}
+          sx={{ fontSize: "50px" }}
         />
         {isCurrentUser && <p>(You)</p>}
       </div>
