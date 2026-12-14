@@ -1,39 +1,45 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { AuthContext } from "./AuthContext";
 import { authApi } from "../api/authApi";
-import { isRequestCanceled } from "../api/apiClient";
+import { getFieldErrors, isRequestCanceled } from "../api/apiClient";
 import { hasSessionHint } from "../api/sessionHint";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(hasSessionHint);
 
-  const handleAuthResponse = (response) => {
-    if (response.user) {
-      const { user } = response;
-      setUser(user);
+  const runAuthRequest = async (request) => {
+    try {
+      const response = await request();
+      setUser(response.user);
       return { success: true };
-    } else {
-      console.log(JSON.stringify(response));
-      const error = response;
-      return {
-        success: false,
-        error: error || "Unexpected Error",
-      };
+    } catch (error) {
+      const fieldErrors = getFieldErrors(error);
+      if (fieldErrors) {
+        return { success: false, error: fieldErrors };
+      }
+      throw error;
     }
   };
 
   const login = useCallback(async ({ username, password }) => {
-    const response = await authApi.signIn(username, password);
-    return handleAuthResponse(response);
+    return runAuthRequest(() => authApi.signIn(username, password));
   }, []);
 
-  const logout = useCallback(async (success) => {
-    const response = await authApi.signOut();
-    if (success) {
-      console.log(`Logout: ${response.json}`);
+  const logout = useCallback(async () => {
+    try {
+      await authApi.signOut();
+    } finally {
+      setUser(null);
     }
-    setUser(null);
+  }, []);
+
+  const teacherSignUp = useCallback(async (signUpFields) => {
+    return runAuthRequest(() => authApi.teacherSignUp(signUpFields));
+  }, []);
+
+  const studentSignUp = useCallback(async (signUpFields) => {
+    return runAuthRequest(() => authApi.studentSignUp(signUpFields));
   }, []);
 
   const requestCurrentUser = useCallback(
@@ -110,16 +116,6 @@ export function AuthProvider({ children }) {
       controller.abort();
     };
   }, [requestCurrentUser]);
-
-  const teacherSignUp = async (signUpFields) => {
-    const response = await authApi.teacherSignUp(signUpFields);
-    return handleAuthResponse(response);
-  };
-
-  const studentSignUp = async (signUpFields) => {
-    const response = await authApi.studentSignUp(signUpFields);
-    return handleAuthResponse(response);
-  };
 
   return (
     <AuthContext.Provider

@@ -4,6 +4,7 @@ import { AccountCircle } from "@mui/icons-material";
 import { useNavigate, useMatch } from "react-router-dom";
 import { Menu, MenuItem } from "@mui/material";
 import { useAuth } from "../../context/AuthContext";
+import { runApiAction } from "../../utils/runApiAction";
 
 export default function AccountInfo() {
   const navigate = useNavigate();
@@ -26,7 +27,13 @@ export default function AccountInfo() {
   };
 
   const handleSignOut = () => {
-    logout();
+    runApiAction(() => logout(), {
+      successMessage: "Sign out successful",
+      errorMessage: "Unexpected Error while Signing out",
+      onSuccess: () => {
+        navigate("/sign-in");
+      },
+    });
     handleClose();
   };
 

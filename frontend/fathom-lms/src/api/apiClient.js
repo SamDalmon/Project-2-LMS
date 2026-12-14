@@ -1,6 +1,8 @@
 import axios from "axios";
 import { clearSessionHint, hasSessionHint } from "./sessionHint";
 
+const HTTP_BAD_REQUEST = 400;
+
 const isLogging = false;
 
 const baseURL =
@@ -105,4 +107,11 @@ export function isRequestCanceled(error) {
 
 export function isClientError(error) {
   return axios.isAxiosError(error);
+}
+
+export function getFieldErrors(error) {
+  if (error.response?.status === HTTP_BAD_REQUEST && error.response.data) {
+    return error.response.data;
+  }
+  return null;
 }
