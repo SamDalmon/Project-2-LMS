@@ -96,14 +96,19 @@ describe("SignIn", () => {
     const username = "reallyCoolUsername";
     const password = "Password123";
 
-    const fakeResponse = {
-      data: {
-        status: 400,
-        non_field_errors: ["Unable to log in with provided credentials."],
+    const fakeError = Object.assign(
+      new Error("Request failed with status code 400"),
+      {
+        response: {
+          status: 400,
+          data: {
+            non_field_errors: ["Unable to log in with provided credentials."],
+          },
+        },
       },
-    };
+    );
 
-    axios.post.mockResolvedValueOnce(fakeResponse);
+    axios.post.mockRejectedValueOnce(fakeError);
 
     render(
       <AuthProvider>
@@ -127,7 +132,9 @@ describe("SignIn", () => {
         password,
       });
       expect(mockNavigate).not.toHaveBeenCalledWith("/courses");
-      expect(screen.getByText(/error/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/unable to log in with provided credentials/i),
+      ).toBeInTheDocument();
     });
   });
 });
