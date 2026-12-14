@@ -296,6 +296,7 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 * Make some of the terminology more consistent
 * Make semi colons use more consistent
 * Remove repeated or unused constants
+* Use am API endpoint to send constants to the front end to use, instead of more hardcoded strings
 
 ## Features
 * Allow teachers to assign them selves to courses, and only allow them to edit their courses
