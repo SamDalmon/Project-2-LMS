@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import AuthLayout from "../../layouts/AuthLayout/AuthLayout";
 import { useAuth } from "../../context/AuthContext";
+import { runApiAction } from "../../utils/runApiAction";
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -10,15 +11,17 @@ export default function SignIn() {
   const [authFields, setAuthFields] = useState({ username: "", password: "" });
   const [errors, setErrors] = useState({});
 
-  const onSubmit = async () => {
-    const { success, error } = await login(authFields);
-    if (success) {
-      console.log("Sign in successful");
-      navigate("/courses");
-    } else {
-      console.error(`Sign in Failed: ${JSON.stringify(error)}`);
-      setErrors(error);
-    }
+  const handleSignIn = async () => {
+    await runApiAction(() => login(authFields), {
+      errorMessage: "Unexpected Error while Signing in",
+      onSuccess: ({ success, error }) => {
+        if (success) {
+          navigate("/courses");
+        } else {
+          setErrors(error);
+        }
+      },
+    });
   };
 
   return (
@@ -29,7 +32,7 @@ export default function SignIn() {
         rightLink={<Link to="/teacher-sign-up">Teacher Sign Up</Link>}
         authFields={authFields}
         setAuthFields={setAuthFields}
-        onSubmit={onSubmit}
+        onSubmit={handleSignIn}
         authErrors={errors}
         setAuthErrors={setErrors}
       />

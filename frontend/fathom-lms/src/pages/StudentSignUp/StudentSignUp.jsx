@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import AuthLayout from "../../layouts/AuthLayout/AuthLayout";
 import { useAuth } from "../../context/AuthContext";
+import { runApiAction } from "../../utils/runApiAction";
 
 export default function StudentSignUp() {
   const navigate = useNavigate();
@@ -17,19 +18,20 @@ export default function StudentSignUp() {
     last_name: "",
   });
 
-  const onSubmit = async () => {
-    const { success, error } = await studentSignUp({
-      ...authFields,
-      ...signUpFields,
-    });
-
-    if (success) {
-      console.log("Student sign up successful");
-      navigate("/courses");
-    } else {
-      console.error(`Student sign up failed: ${JSON.stringify(error)}`);
-      setErrors(error);
-    }
+  const handleSignUp = async () => {
+    await runApiAction(
+      () => studentSignUp({ ...authFields, ...signUpFields }),
+      {
+        errorMessage: "Unexpected Error while Signing up for Student",
+        onSuccess: ({ success, error }) => {
+          if (success) {
+            navigate("/courses");
+          } else {
+            setErrors(error);
+          }
+        },
+      },
+    );
   };
 
   return (
@@ -42,7 +44,7 @@ export default function StudentSignUp() {
         setAuthFields={setAuthFields}
         signUpFields={signUpFields}
         setSignUpFields={setSignUpFields}
-        onSubmit={onSubmit}
+        onSubmit={handleSignUp}
         authErrors={errors}
         setAuthErrors={setErrors}
       />

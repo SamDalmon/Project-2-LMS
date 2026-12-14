@@ -1,38 +1,18 @@
-import apiClient, { logResponse, isClientError } from "./apiClient";
-import { toast } from "sonner";
+import apiClient, { logResponse } from "./apiClient";
 
 const prefix = "/api/users/auth";
 
 export const authApi = {
   signIn: async (username, password) => {
     const data = { username, password };
-    try {
-      const response = await apiClient.post(`${prefix}/login`, data);
-      logResponse(response);
-      return response.data;
-    } catch (error) {
-      if (isClientError(error)) {
-        if (error.response?.data) {
-          return error.response.data;
-        }
-      }
-      toast.error(`Unexpected Error while Signing in`);
-      console.error(`Unexpected error: ${JSON.stringify(error)}`);
-      return null;
-    }
+    const response = await apiClient.post(`${prefix}/login`, data);
+    logResponse(response);
+    return response.data;
   },
 
   signOut: async () => {
-    try {
-      const response = await apiClient.post(`${prefix}/logout`);
-      logResponse(response);
-      toast.success(`Sign out successful`);
-      return true;
-    } catch (error) {
-      toast.error(`Unexpected Error while Signing out`);
-      console.error(`Unexpected error: ${JSON.stringify(error)}`);
-      return false;
-    }
+    const response = await apiClient.post(`${prefix}/logout`);
+    logResponse(response);
   },
 
   studentSignUp: async (signUpFields) => {
@@ -41,23 +21,12 @@ export const authApi = {
       password1: signUpFields.password,
       password2: signUpFields.password,
     };
-    try {
-      const response = await apiClient.post(
-        `${prefix}/registration/student`,
-        data,
-      );
-      logResponse(response);
-      return response.data;
-    } catch (error) {
-      if (isClientError(error)) {
-        if (error.response?.data) {
-          return error.response.data;
-        }
-      }
-      console.error(`Unexpected error: ${JSON.stringify(error)}`);
-      toast.error(`Unexpected Error while Signing up for Student`);
-      return null;
-    }
+    const response = await apiClient.post(
+      `${prefix}/registration/student`,
+      data,
+    );
+    logResponse(response);
+    return response.data;
   },
 
   teacherSignUp: async (signUpFields) => {
@@ -66,23 +35,12 @@ export const authApi = {
       password1: signUpFields.password,
       password2: signUpFields.password,
     };
-    try {
-      const response = await apiClient.post(
-        `${prefix}/registration/teacher`,
-        data,
-      );
-      logResponse(response);
-      return response.data;
-    } catch (error) {
-      if (isClientError(error)) {
-        if (error.response?.data) {
-          return error.response.data;
-        }
-      }
-      console.error(`Unexpected error: ${JSON.stringify(error)}`);
-      toast.error(`Unexpected Error while Signing up for Teacher`);
-      return null;
-    }
+    const response = await apiClient.post(
+      `${prefix}/registration/teacher`,
+      data,
+    );
+    logResponse(response);
+    return response.data;
   },
 
   getCurrentUser: async (signal) => {
