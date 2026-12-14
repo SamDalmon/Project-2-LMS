@@ -24,3 +24,6 @@ export const RADIUS_XS = 2;
 export const RADIUS_SM = 8;
 export const RADIUS_MD = 12;
 export const RADIUS_LG = 24;
+
+export const DEFAULT_API_ERROR_MESSAGE =
+  "Something went wrong. Please try againg";
