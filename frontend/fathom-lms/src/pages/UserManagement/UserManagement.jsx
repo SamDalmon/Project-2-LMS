@@ -1,5 +1,4 @@
 import styles from "./UserManagement.module.css";
-import { toast } from "sonner";
 import UserCard from "../../components/UserCard/UserCard";
 import EditUserCard from "../../components/EditUserCard/EditUserCard";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
@@ -7,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usersApi } from "../../api/usersAPI";
 import { isRequestCanceled } from "../../api/apiClient";
 import { useAuth } from "../../context/AuthContext";
+import { runApiAction } from "../../utils/runApiAction";
 
 export default function UserManagement() {
   const { user, fetchCurrentUser } = useAuth();
@@ -16,6 +16,7 @@ export default function UserManagement() {
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState(null);
 
+  //Fetch all users
   useEffect(() => {
     const controller = new AbortController();
 
@@ -33,20 +34,26 @@ export default function UserManagement() {
       } finally {
         setLoading(false);
       }
-
-      //Put current user at start of users list
-      if (users[0].pk !== currentUserId) {
-        const userPos = users.findIndex((user) => user.pk === currentUserId);
-        setUsers((prevUsers) => {
-          prevUsers.unshift(users.splice(userPos, 1)[0]);
-        });
-      }
     }
 
     fetchUsers();
 
     return () => controller.abort();
   }, []);
+
+  //Move current user to the start of the users list
+  useEffect(() => {
+    async function moveYouToTop() {
+      const userPos = users.findIndex((user) => user.pk === currentUserId);
+      setUsers((prevUsers) => {
+        prevUsers.unshift(users.splice(userPos, 1)[0]);
+      });
+    }
+
+    if (users && users[0]?.pk !== currentUserId) {
+      moveYouToTop();
+    }
+  }, [users, currentUserId]);
 
   const handleUserUpdate = (updatedUser) => {
     setUsers((prevUsers) => {
@@ -57,58 +64,48 @@ export default function UserManagement() {
   };
 
   const handleApprove = async (user) => {
-    try {
-      await usersApi.approveUser(user);
-      handleUserUpdate({ ...user, status: "ACTIVE" });
-    } catch (error) {
-      console.error(
-        `Approving user ${user.first_name} ${user.last_name} failed for ${error}`,
-      );
-      toast.error(`Approving user ${user.first_name} ${user.last_name} failed`);
-    }
+    await runApiAction(() => usersApi.approveUser(user), {
+      errorMessage: `Approving user ${user.first_name} ${user.last_name} failed`,
+      onSuccess: () => {
+        handleUserUpdate({ ...user, status: "ACTIVE" });
+      },
+    });
   };
 
   const handleReject = async (user) => {
-    try {
-      await usersApi.rejectUser(user);
-      handleUserUpdate({ ...user, status: "REJECTED" });
-    } catch (error) {
-      console.error(
-        `Rejecting user ${user.first_name} ${user.last_name} failed for ${error}`,
-      );
-      toast.error(`Rejecting user ${user.first_name} ${user.last_name} failed`);
-    }
+    await runApiAction(() => usersApi.rejectUser(user), {
+      errorMessage: `Rejecting user ${user.first_name} ${user.last_name} failed`,
+      onSuccess: () => handleUserUpdate({ ...user, status: "REJECTED" }),
+    });
   };
 
   const handleUserEdit = async (updatedUser) => {
-    try {
-      await usersApi.updateUser(updatedUser);
-      handleUserUpdate(updatedUser);
-      setEditingId(null);
-      if (updatedUser.pk === user.pk) {
-        fetchCurrentUser();
-      }
-      toast.success(`Updating user ${updatedUser.username} succeeded`);
-    } catch (error) {
-      console.error(`Editing user ${updatedUser.username} failed for ${error}`);
-      toast.error(`Editing user ${updatedUser.username} failed`);
-    }
+    await runApiAction(() => usersApi.updateUser(updatedUser), {
+      successMessage: `Updating user ${updatedUser.username} succeeded`,
+      errorMessage: `Updating user ${updatedUser.username} failed`,
+      onSuccess: () => {
+        handleUserUpdate(updatedUser);
+        setEditingId(null);
+        if (updatedUser.pk === user.pk) {
+          fetchCurrentUser();
+        }
+      },
+    });
   };
 
   const handleCancel = () => setEditingId(null);
 
   const handleDelete = async (deleteUser) => {
     const fullName = `${deleteUser.first_name} ${deleteUser.last_name}`;
-    try {
-      await usersApi.deleteUser(deleteUser.pk);
-      setUsers((prevUsers) => {
-        return prevUsers.filter((user) => user.pk !== deleteUser.pk);
-      });
-      toast.success(`User ${fullName} has been deleted successfully!`);
-    } catch (error) {
-      console.error(`User ${fullName} failed to be deleted for ${error}!`);
-      toast.error(`User ${fullName} failed to be deleted!`);
-    }
+    await runApiAction(() => usersApi.deleteUser(deleteUser.pk), {
+      successMessage: `User ${fullName} has been deleted successfully!`,
+      errorMessage: `User ${fullName} failed to be deleted!`,
+      onSuccess: () => {
+        setUsers((prevUsers) => {
+          return prevUsers.filter((user) => user.pk !== deleteUser.pk);
+        });
+      },
+    });
   };
 
   if (loading) return <h2>Loading Users...</h2>;
@@ -118,7 +115,7 @@ export default function UserManagement() {
     <MainLayout
       content={
         <div className={styles.usersContainer}>
-          {users.map((user) =>
+          {users?.map((user) =>
             editingId !== user.pk ? (
               <UserCard
                 key={user.pk}

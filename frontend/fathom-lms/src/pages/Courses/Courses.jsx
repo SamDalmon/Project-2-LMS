@@ -1,6 +1,5 @@
 import styles from "./Courses.module.css";
 import { useState, useEffect, useMemo } from "react";
-import { toast } from "sonner";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
 import CourseTile from "../../components/CourseTiles/CourseTile/CourseTile";
 import AddCourseButton from "../../components/CourseTiles/AddCourseButton/AddCourseButton";
@@ -70,7 +69,7 @@ export default function Courses() {
   };
 
   const handleAdd = async (newCourse) => {
-    runApiAction(() => coursesApi.addCourse(newCourse), {
+    await runApiAction(() => coursesApi.addCourse(newCourse), {
       successMessage: `New course: ${newCourse.title} saved!`,
       errorMessage: `Saving course ${newCourse.title} failed`,
       onSuccess: (addedCourse) => {
@@ -83,58 +82,50 @@ export default function Courses() {
   };
 
   const handleUpdate = async (editedCourse) => {
-    try {
-      const course = await coursesApi.editCourse(editedCourse);
-      updateCourses(course);
-      setEditingId(null);
-      toast.success(`Course: ${editedCourse.title} updated successfully!`);
-    } catch (error) {
-      console.error(
-        `Updating course ${JSON.stringify(editedCourse)} failed for ${error}`,
-      );
-      toast.error(`Updating course ${editedCourse.title} failed`);
-    }
+    await runApiAction(() => coursesApi.editCourse(editedCourse), {
+      successMessage: `Course: ${editedCourse.title} updated successfully!`,
+      errorMessage: `Updating course ${editedCourse.title} failed`,
+      onSuccess: (course) => {
+        updateCourses(course);
+        setEditingId(null);
+      },
+    });
   };
 
   const handleDelete = async (deleteCourse) => {
-    try {
-      await coursesApi.deleteCourse(deleteCourse.id);
-      setCourses((prevCourses) => {
-        return prevCourses.filter((course) => course.id !== deleteCourse.id);
-      });
-      toast.success(`${deleteCourse.title} deleted successfully!`);
-    } catch (error) {
-      console.error(
-        `Course ${deleteCourse.title} failed to be deleted for ${error}!`,
-      );
-      toast.error(`Course ${deleteCourse.title} failed to be deleted!`);
-    }
+    await runApiAction(() => coursesApi.deleteCourse(deleteCourse.id), {
+      successMessage: `Course: ${deleteCourse.title} deleted successfully!`,
+      errorMessage: `Course: ${deleteCourse.title} failed to be deleted!`,
+      onSuccess: () => {
+        setCourses((prevCourses) => {
+          return prevCourses.filter((course) => course.id !== deleteCourse.id);
+        });
+      },
+    });
   };
 
   const handleEnroll = async (course) => {
-    try {
-      await coursesApi.enrollInCourse(course.id);
-      updateCourses({ ...course, is_enrolled: true });
-    } catch (error) {
-      console.error(`Enrollment in course ${course.title} failed for ${error}`);
-      toast.error(`Enrollment in course ${course.title} failed`);
-    }
+    await runApiAction(() => coursesApi.enrollInCourse(course.id), {
+      errorMessage: `Enrollment in course ${course.title} failed`,
+      onSuccess: () => updateCourses({ ...course, is_enrolled: true }),
+    });
   };
 
   const handleUnenroll = async (course) => {
-    try {
-      await coursesApi.unEnrollInCourse(course.id);
-      updateCourses({ ...course, is_enrolled: false });
-    } catch (error) {
-      console.error(
-        `Un-enrollment in course ${course.title} failed for ${error}`,
-      );
-      toast.error(`Un-enrollment in course ${course.title} failed`);
-    }
+    await runApiAction(() => coursesApi.unEnrollInCourse(course.id), {
+      errorMessage: `Un-enrollment in course ${course.title} failed`,
+      onSuccess: () => updateCourses({ ...course, is_enrolled: false }),
+    });
   };
 
   if (loading) return <h2>Loading Courses...</h2>;
-  if (error) return <h2>Error: {error}</h2>;
+  if (error)
+    return (
+      <>
+        <h2>Loading courses failed</h2>
+        <p>Error: {error}</p>
+      </>
+    );
 
   return (
     <>
