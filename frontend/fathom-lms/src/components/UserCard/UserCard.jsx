@@ -3,6 +3,7 @@ import React from "react";
 import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button } from "@mui/material";
 import DeleteConfirmationButton from "../DeleteConfirmationButton";
+import { usePendingAction } from "../../hooks/usePendingAction";
 
 export default function UserCard({
   user,
@@ -12,12 +13,18 @@ export default function UserCard({
   onReject,
   isCurrentUser,
 }) {
+  const [pendingReject, reject] = usePendingAction(onReject);
+  const [pendingApprove, approve] = usePendingAction(onApprove);
+
   const userInfo = {
     username: user.username,
     email: user.email,
     fullName: `${user.first_name} ${user.last_name}`,
     role: user.role,
   };
+
+  const handleReject = () => reject(user);
+  const handleApprove = () => approve(user);
 
   let iconColor = undefined;
 
@@ -64,16 +71,20 @@ export default function UserCard({
           <>
             <Button
               id="approve-button"
-              onClick={() => onApprove(user)}
+              onClick={() => handleApprove()}
               variant="contained"
+              loading={pendingApprove}
+              disabled={pendingReject}
               sx={{ backgroundColor: "var(--primary-theme)" }}
             >
               Approve
             </Button>
             <Button
               id="reject-button"
-              onClick={() => onReject(user)}
+              onClick={() => handleReject()}
               variant="contained"
+              loading={pendingReject}
+              disabled={pendingApprove}
               sx={{ backgroundColor: "var(--secondary-theme)" }}
             >
               Reject
