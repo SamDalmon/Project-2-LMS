@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import AuthForm from "@/components/AuthForm";
 import SignUpForm from "@/components/SignupForm";
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { usePendingAction } from "@/hooks/usePendingAction";
 
 export default function AuthLayout({
   title,
@@ -17,13 +18,15 @@ export default function AuthLayout({
   authErrors,
   setAuthErrors,
 }) {
+  const [pendingSubmit, runSubmit] = usePendingAction(onSubmit);
+
   const allFields = useMemo(
     () => ({ ...authFields, ...signUpFields }),
     [authFields, signUpFields],
   );
 
   const [formErrors, setFormErrors] = useState(
-    /*Creates an object with keys for all the fields being 
+    /*Creates an object with keys for all the fields being
       used, and assigns 'false' to all of them */
     Object.fromEntries(Object.keys(allFields).map((key) => [key, false])),
   );
@@ -47,9 +50,9 @@ export default function AuthLayout({
   const handleSubmit = useCallback(() => {
     setAuthErrors("");
     if (validateForm()) {
-      onSubmit();
+      runSubmit();
     }
-  }, [validateForm, onSubmit, setAuthErrors]);
+  }, [validateForm, runSubmit, setAuthErrors]);
 
   const errorEntries =
     typeof authErrors === "string"
@@ -87,6 +90,7 @@ export default function AuthLayout({
             setAuthFields={setAuthFields}
             formErrors={formErrors}
             setFormErrors={setFormErrors}
+            isPending={pendingSubmit}
           />
           {signUpFields && (
             <SignUpForm
@@ -94,6 +98,7 @@ export default function AuthLayout({
               setSignUpFields={setSignUpFields}
               formErrors={formErrors}
               setFormErrors={setFormErrors}
+              isPending={pendingSubmit}
             />
           )}
           <Button
@@ -101,6 +106,7 @@ export default function AuthLayout({
             onClick={handleSubmit}
             variant="contained"
             sx={{ backgroundColor: "var(--primary-theme)" }}
+            loading={pendingSubmit}
           >
             Submit
           </Button>

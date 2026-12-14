@@ -2,6 +2,7 @@ import styles from "./CourseEdit.module.css";
 import { useState } from "react";
 import TextField from "@mui/material/TextField";
 import TeacherActions from "../TeacherActions/TeacherActions";
+import { usePendingAction } from "@/hooks/usePendingAction";
 
 export default function CourseEdit({
   initialCourse: { id, title, description },
@@ -9,6 +10,8 @@ export default function CourseEdit({
   onSave,
   onCancel,
 }) {
+  const [pendingSave, runSave] = usePendingAction(onSave);
+
   const [course, setCourse] = useState({ title, description });
 
   const [formErrors, setFormErrors] = useState({
@@ -18,7 +21,7 @@ export default function CourseEdit({
 
   const handleSave = () => {
     if (validateForm()) {
-      onSave({ id, ...course });
+      runSave({ id, ...course });
     }
   };
 
@@ -63,6 +66,7 @@ export default function CourseEdit({
           value={course.title}
           onChange={handleChange}
           error={formErrors.title}
+          disabled={pendingSave}
           sx={{
             width: "100%",
             "& fieldset": {
@@ -80,6 +84,7 @@ export default function CourseEdit({
           value={course.description}
           onChange={handleChange}
           error={formErrors.description}
+          disabled={pendingSave}
           sx={{
             width: "100%",
             "& fieldset": {
@@ -91,6 +96,7 @@ export default function CourseEdit({
       </div>
       <TeacherActions
         isEditing={true}
+        isSaving={pendingSave}
         onEdit={null}
         onSave={handleSave}
         onCancel={handleCancel}

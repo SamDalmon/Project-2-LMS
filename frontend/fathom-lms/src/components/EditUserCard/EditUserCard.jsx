@@ -2,6 +2,7 @@ import styles from "./EditUserCard.module.css";
 import { useState } from "react";
 import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button, TextField } from "@mui/material";
+import { usePendingAction } from "@/hooks/usePendingAction";
 
 export default function EditUserCard({
   initialUser,
@@ -12,13 +13,15 @@ export default function EditUserCard({
   const [user, setUser] = useState(initialUser);
   const editableFields = ["username", "email", "first_name", "last_name"];
 
+  const [pendingSave, runSave] = usePendingAction(onSave);
+
   const [formErrors, setFormErrors] = useState(
     Object.fromEntries(Object.keys(user).map((key) => [key, false])),
   );
 
   const handleSave = () => {
     if (validateForm()) {
-      onSave(user);
+      runSave(user);
     }
   };
 
@@ -91,6 +94,7 @@ export default function EditUserCard({
                   value={value}
                   onChange={handleChange}
                   error={formErrors[key]}
+                  disabled={pendingSave}
                   sx={{
                     "& .MuiInputLabel-root": {
                       textTransform: "capitalize",
@@ -111,6 +115,7 @@ export default function EditUserCard({
           id="save-button"
           onClick={handleSave}
           variant="contained"
+          loading={pendingSave}
           sx={{ backgroundColor: "var(--primary-theme)" }}
         >
           Save
@@ -119,6 +124,7 @@ export default function EditUserCard({
           id="cancel-button"
           onClick={handleCancel}
           variant="contained"
+          disabled={pendingSave}
           sx={{ backgroundColor: "var(--button-grey)" }}
         >
           Cancel

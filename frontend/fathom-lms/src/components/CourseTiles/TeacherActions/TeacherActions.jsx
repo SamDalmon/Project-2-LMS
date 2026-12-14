@@ -4,6 +4,7 @@ import DeleteConfirmationButton from "../../DeleteConfirmationButton";
 
 export default function TeacherActions({
   isEditing,
+  isSaving = false,
   onEdit,
   onDelete,
   onSave,
@@ -29,6 +30,7 @@ export default function TeacherActions({
                 ...{ backgroundColor: "var(--button-grey)" },
               }}
               onClick={onCancel}
+              disabled={isSaving}
             >
               Cancel
             </Button>
@@ -40,6 +42,7 @@ export default function TeacherActions({
                 ...{ backgroundColor: "var(--primary-theme)" },
               }}
               onClick={onSave}
+              loading={isSaving}
             >
               Save
             </Button>

@@ -7,6 +7,7 @@ import {
   DialogContentText,
   DialogTitle,
 } from "@mui/material";
+import { usePendingAction } from "@/hooks/usePendingAction";
 
 export default function DeleteConfirmationButton({
   deleteSx,
@@ -16,13 +17,17 @@ export default function DeleteConfirmationButton({
   onConfirm,
 }) {
   const [open, setOpen] = useState(false);
+  const [isDeleting, confirm] = usePendingAction(onConfirm);
 
   const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    if (isDeleting) return;
+    setOpen(false);
+  };
 
-  const handleConfirm = () => {
-    onConfirm();
-    handleClose();
+  const handleConfirm = async () => {
+    await confirm();
+    setOpen(false);
   };
 
   return (
@@ -41,10 +46,10 @@ export default function DeleteConfirmationButton({
         <DialogContent>
           <DialogContentText>{description}</DialogContentText>
           <DialogActions>
-            <Button onClick={handleClose} sx={cancelSx}>
+            <Button onClick={handleClose} disabled={isDeleting} sx={cancelSx}>
               Cancel
             </Button>
-            <Button onClick={handleConfirm} sx={deleteSx}>
+            <Button onClick={handleConfirm} loading={isDeleting} sx={deleteSx}>
               Delete
             </Button>
           </DialogActions>
