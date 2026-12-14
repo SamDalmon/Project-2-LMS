@@ -7,7 +7,7 @@ import {
   studentUser,
 } from "../../test/test-utils";
 import Header from "./Header";
-import { APP_NAME } from "../../constants";
+import { APP_NAME, USER_STATUS } from "../../constants";
 
 describe("Header", () => {
   it("renders Header for courses screen", () => {
@@ -32,7 +32,7 @@ describe("Header", () => {
   it("renders Header for courses screen with pending teacher", () => {
     const user = {
       ...teacherUser,
-      status: "PENDING",
+      status: USER_STATUS.PENDING,
     };
 
     renderWithAuth(

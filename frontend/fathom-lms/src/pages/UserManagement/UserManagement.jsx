@@ -7,6 +7,7 @@ import { usersApi } from "../../api/usersAPI";
 import { isRequestCanceled } from "../../api/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import { runApiAction } from "../../utils/runApiAction";
+import { USER_STATUS } from "../../constants";
 
 export default function UserManagement() {
   const { user, fetchCurrentUser } = useAuth();
@@ -67,7 +68,7 @@ export default function UserManagement() {
     await runApiAction(() => usersApi.approveUser(user), {
       errorMessage: `Approving user ${user.first_name} ${user.last_name} failed`,
       onSuccess: () => {
-        handleUserUpdate({ ...user, status: "ACTIVE" });
+        handleUserUpdate({ ...user, status: USER_STATUS.ACTIVE });
       },
     });
   };
@@ -75,7 +76,8 @@ export default function UserManagement() {
   const handleReject = async (user) => {
     await runApiAction(() => usersApi.rejectUser(user), {
       errorMessage: `Rejecting user ${user.first_name} ${user.last_name} failed`,
-      onSuccess: () => handleUserUpdate({ ...user, status: "REJECTED" }),
+      onSuccess: () =>
+        handleUserUpdate({ ...user, status: USER_STATUS.REJECTED }),
     });
   };
 

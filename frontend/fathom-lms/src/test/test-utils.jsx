@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import { AuthContext } from "../context/AuthContext";
+import { USER_ROLE, USER_STATUS } from "../constants";
 
 const baseUser = {
   pk: 1,
@@ -9,7 +10,7 @@ const baseUser = {
   last_name: "Cat",
   permissions: [],
   role: "",
-  status: "ACTIVE",
+  status: USER_STATUS.ACTIVE,
 };
 
 const adminPermissions = [
@@ -46,17 +47,17 @@ const studentPermissions = [
 
 export const adminUser = {
   ...baseUser,
-  role: "admin",
+  role: USER_ROLE.ADMIN,
   permissions: adminPermissions,
 };
 export const teacherUser = {
   ...baseUser,
-  role: "teacher",
+  role: USER_ROLE.TEACHER,
   permissions: teacherPermissions,
 };
 export const studentUser = {
   ...baseUser,
-  role: "student",
+  role: USER_ROLE.STUDENT,
   permissions: studentPermissions,
 };
 

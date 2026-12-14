@@ -6,6 +6,7 @@ import axios from "axios";
 import { MemoryRouter } from "react-router-dom";
 import SignIn from "./SignIn";
 import { AuthProvider } from "../../context/AuthContext.jsx";
+import { USER_ROLE, USER_STATUS } from "../../constants";
 
 vi.mock("axios", () => import("../../__mocks__/axios.js"));
 
@@ -56,8 +57,8 @@ describe("SignIn", () => {
             "course_enrollment_update",
             "course_enrollment_delete",
           ],
-          role: "admin",
-          status: "ACTIVE",
+          role: USER_ROLE.ADMIN,
+          status: USER_STATUS.ACTIVE,
         },
         access_expiration: "2026-12-05T01:14:00.691476Z",
         refresh_expiration: "2026-12-06T01:09:00.691480Z",

@@ -9,10 +9,11 @@ import { coursesApi } from "../../api/coursesApi";
 import { isRequestCanceled } from "../../api/apiClient";
 import CourseEdit from "../../components/CourseTiles/CourseEdit/CourseEdit";
 import { runApiAction } from "@/utils/runApiAction";
+import { USER_STATUS } from "../../constants";
 
 export default function Courses() {
   const { user } = useAuth();
-  const userActive = user.status === "ACTIVE";
+  const userActive = user.status === USER_STATUS.ACTIVE;
   const canAddEdit =
     user.permissions.includes("course_create") &&
     user.permissions.includes("course_update") &&

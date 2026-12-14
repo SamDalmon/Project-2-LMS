@@ -1,4 +1,4 @@
-import { APP_NAME } from "../../constants";
+import { APP_NAME, USER_STATUS } from "../../constants";
 import logo from "../../assets/logo.png";
 import styles from "./Header.module.css";
 import AccountInfo from "../AccountInfo/AccountInfo";
@@ -26,7 +26,7 @@ export default function Header() {
           </Link>
         )}
         <div className={styles.accountInfoContainer}>
-          {user && user.status === "PENDING" && (
+          {user && user.status === USER_STATUS.PENDING && (
             <div className={styles.pendingStatusWarning}>
               <p>
                 Your account has not been activated yet. Your available actions
