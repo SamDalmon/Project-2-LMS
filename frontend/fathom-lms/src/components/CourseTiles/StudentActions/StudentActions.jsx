@@ -1,4 +1,3 @@
-import { PRIMARY_THEME, SECONDARY_THEME } from "../../../constants";
 import Button from "@mui/material/Button";
 import { usePendingAction } from "../../../hooks/usePendingAction";
 
@@ -25,7 +24,10 @@ export default function StudentActions({ isEnrolled, onEnroll, onUnenroll }) {
         <Button
           id="unenroll-button"
           variant="contained"
-          sx={{ ...buttonStyles, ...{ backgroundColor: SECONDARY_THEME } }}
+          sx={{
+            ...buttonStyles,
+            ...{ backgroundColor: "var(--secondary-theme)" },
+          }}
           onClick={handleClick}
           loading={pendingUnenrollment}
           disabled={pendingEnrollment}
@@ -36,7 +38,10 @@ export default function StudentActions({ isEnrolled, onEnroll, onUnenroll }) {
         <Button
           id="enroll-button"
           variant="contained"
-          sx={{ ...buttonStyles, ...{ backgroundColor: PRIMARY_THEME } }}
+          sx={{
+            ...buttonStyles,
+            ...{ backgroundColor: "var(--primary-theme)" },
+          }}
           onClick={handleClick}
           loading={pendingEnrollment}
           disabled={pendingUnenrollment}

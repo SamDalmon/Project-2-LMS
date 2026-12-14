@@ -1,6 +1,5 @@
 import styles from "./AddCourseButton.module.css";
 import { ControlPoint } from "@mui/icons-material";
-import { DARK_TEXT } from "../../../constants";
 
 export default function AddCourseButton({ onAdd }) {
   return (
@@ -9,7 +8,7 @@ export default function AddCourseButton({ onAdd }) {
         <ControlPoint
           sx={{
             fontSize: 80,
-            color: DARK_TEXT,
+            color: "var(--dark-text)",
           }}
         />
         <h2>Add Course</h2>
