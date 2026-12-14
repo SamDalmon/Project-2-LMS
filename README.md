@@ -290,7 +290,7 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 # Future Improvements 
 
 ## TODOs
-* Add loading indicators for api calls
+* consilidate ui constants and index.css stylings
 
 ## Maintenance
 * Make some of the terminology more consistent
