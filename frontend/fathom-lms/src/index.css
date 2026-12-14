@@ -7,6 +7,10 @@
   --error-red: #ff0000;
   --button-grey: #d0d0d0;
   --delete-button-red: #ff3838;
+  --rejected-red: #ff1c1c;
+  --pending-yellow: #f7e300;
+  --active-green: #59ff59;
+  --shadow: rgba(0, 0, 0, 0.14);
 
   --header-height: 3.5rem;
 

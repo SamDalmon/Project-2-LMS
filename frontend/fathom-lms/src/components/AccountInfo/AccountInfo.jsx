@@ -104,7 +104,7 @@ export default function AccountInfo() {
             sx: {
               border: "4px solid var(--header-background-color)",
               boxShadow:
-                "0px 5px 10px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px -3px rgba(0, 0, 0, 0.14)",
+                "0px 5px 10px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px -3px var(--shadow)",
               borderRadius: "0px 0px var(--radius-sm) var(--radius-sm)",
               backgroundColor: "var(--header-background-color)",
             },
