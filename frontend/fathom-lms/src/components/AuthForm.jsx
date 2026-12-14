@@ -1,10 +1,11 @@
 import TextField from "@mui/material/TextField";
 
-export default function AuthLayout({
+export default function AuthForm({
   authFields,
   setAuthFields,
   formErrors,
   setFormErrors,
+  isPending = false,
 }) {
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,6 +26,7 @@ export default function AuthLayout({
         value={authFields.username}
         onChange={handleChange}
         error={formErrors.username}
+        disabled={isPending}
       />
       <TextField
         name="password"
@@ -35,6 +37,7 @@ export default function AuthLayout({
         value={authFields.password}
         onChange={handleChange}
         error={formErrors.password}
+        disabled={isPending}
       />
     </>
   );

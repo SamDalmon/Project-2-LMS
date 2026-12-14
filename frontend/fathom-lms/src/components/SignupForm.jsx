@@ -5,6 +5,7 @@ export default function SignUpForm({
   setSignUpFields,
   formErrors,
   setFormErrors,
+  isPending = false,
 }) {
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,6 +27,7 @@ export default function SignUpForm({
         value={signUpFields.email}
         onChange={handleChange}
         error={formErrors.email}
+        disabled={isPending}
       />
       <TextField
         name="first_name"
@@ -35,6 +37,7 @@ export default function SignUpForm({
         value={signUpFields.first_name}
         onChange={handleChange}
         error={formErrors.first_name}
+        disabled={isPending}
       />
       <TextField
         name="last_name"
@@ -44,6 +47,7 @@ export default function SignUpForm({
         value={signUpFields.last_name}
         onChange={handleChange}
         error={formErrors.last_name}
+        disabled={isPending}
       />
     </>
   );
