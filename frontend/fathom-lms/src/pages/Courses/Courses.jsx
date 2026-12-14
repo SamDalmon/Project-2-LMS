@@ -9,6 +9,7 @@ import { useAuth } from "../../context/AuthContext";
 import { coursesApi } from "../../api/coursesApi";
 import { isRequestCanceled } from "../../api/apiClient";
 import CourseEdit from "../../components/CourseTiles/CourseEdit/CourseEdit";
+import { runApiAction } from "@/utils/runApiAction";
 
 export default function Courses() {
   const { user } = useAuth();
@@ -69,19 +70,16 @@ export default function Courses() {
   };
 
   const handleAdd = async (newCourse) => {
-    try {
-      const addedCourse = await coursesApi.addCourse(newCourse);
-      setCourses((prevCourses) => {
-        return [...prevCourses, addedCourse];
-      });
-      setEditingId(null);
-      toast.success(`New course: ${newCourse.title} saved!`);
-    } catch (error) {
-      console.error(
-        `Saving course ${JSON.stringify(newCourse)} failed for ${error}`,
-      );
-      toast.error(`Saving course ${newCourse.title} failed`);
-    }
+    runApiAction(() => coursesApi.addCourse(newCourse), {
+      successMessage: `New course: ${newCourse.title} saved!`,
+      errorMessage: `Saving course ${newCourse.title} failed`,
+      onSuccess: (addedCourse) => {
+        setCourses((prevCourses) => {
+          return [...prevCourses, addedCourse];
+        });
+        setEditingId(null);
+      },
+    });
   };
 
   const handleUpdate = async (editedCourse) => {
