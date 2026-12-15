@@ -301,3 +301,6 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 ## Features
 * Allow teachers to assign them selves to courses, and only allow them to edit their courses
 * Allow admins to change the roles of users
+
+## Security
+* Add rate limiting for login api end point

@@ -14,7 +14,7 @@ venv/
 env/
 ENV/
 .env/
-main-vemv
+main-venv
 
 # --- Node & React ---
 node_modules/
