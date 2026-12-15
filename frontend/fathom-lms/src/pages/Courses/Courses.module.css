@@ -2,14 +2,14 @@
 
 .courses {
   display: grid;
-  grid-template-columns: repeat(2, max(200px, 20vw));
+  grid-template-columns: repeat(2, min(80vw, 400px));
   grid-auto-rows: max(250px, 20vh);
   gap: 10px;
   width: 100%;
 }
 
-@media (width <= 700px) {
+@media (width <= 1200px) {
   .courses {
-    grid-template-columns: max(200px, 20vw);
+    grid-template-columns: min(80vw, 400px);
   }
 }
