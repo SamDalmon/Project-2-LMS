@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# W3C validation: download CSS validator jar and captured pages
+validation
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

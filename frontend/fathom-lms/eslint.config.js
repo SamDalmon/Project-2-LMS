@@ -30,4 +30,10 @@ export default defineConfig([
       "@stylistic/linebreak-style": ["error", "unix"],
     },
   },
+  {
+    files: ["scripts/**/*.js"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ]);
