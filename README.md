@@ -73,6 +73,26 @@ run in ```/frontend/fathom-lms```
 * ```npx vitest``` to run all tests
 * ```npx vitest path/to/file.test.jsx``` to test singular file
 
+## Validation
+
+## Validation
+Checks the HTML the app renders with the W3C Nu validator, and the stylesheets in ```src``` with the W3C CSS validator (Jigsaw).
+
+One-time setup, run in ```/frontend/fathom-lms```:
+1. Install Java and check it with ```java -version```
+2. ```npx playwright install chromium```
+3. Download ```css-validator.jar``` from the [W3C CSS validator releases](https://github.com/w3c/css-validator/releases) into ```frontend/fathom-lms/validation/```
+
+Each run, in ```/frontend/fathom-lms```:
+1. Start the backend locally with seeded users (see [Database seeding](#database-seeding))
+2. ```npm run build``` then ```npm run preview```
+3. ```npm run validate:capture``` saves each page's rendered HTML to ```validation/pages/```
+4. ```npm run validate:html``` checks those pages
+5. ```npm run validate:css``` checks every ```.css``` file in ```src```
+
+Add new routes to ```scripts/capture-pages.js``` so they get checked too.
+
+
 ## Wireframes
 **UI Design Tool:** Figma
 | Screen | Route | Access | Roles |
