@@ -2,7 +2,7 @@ import styles from "./UserManagement.module.css";
 import UserCard from "../../components/UserCard/UserCard";
 import EditUserCard from "../../components/EditUserCard/EditUserCard";
 import MainLayout from "../../layouts/MainLayout/MainLayout";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usersApi } from "../../api/usersAPI";
 import { isRequestCanceled } from "../../api/apiClient";
 import { useAuth } from "../../context/AuthContext";
@@ -42,18 +42,13 @@ export default function UserManagement() {
     return () => controller.abort();
   }, []);
 
-  //Move current user to the start of the users list
-  useEffect(() => {
-    async function moveYouToTop() {
-      const userPos = users.findIndex((user) => user.pk === currentUserId);
-      setUsers((prevUsers) => {
-        prevUsers.unshift(users.splice(userPos, 1)[0]);
-      });
-    }
+  //Show the current user first, without mutating state
+  const orderedUsers = useMemo(() => {
+    const currentUser = users.find((user) => user.pk === currentUserId);
+    if (!currentUser) return users;
 
-    if (users && users[0]?.pk !== currentUserId) {
-      moveYouToTop();
-    }
+    const otherUsers = users.filter((user) => user.pk !== currentUserId);
+    return [currentUser, ...otherUsers];
   }, [users, currentUserId]);
 
   const handleUserUpdate = (updatedUser) => {
@@ -117,7 +112,7 @@ export default function UserManagement() {
     <MainLayout
       content={
         <div className={styles.usersContainer}>
-          {users?.map((user) =>
+          {orderedUsers.map((user) =>
             editingId !== user.pk ? (
               <UserCard
                 key={user.pk}
