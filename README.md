@@ -4,6 +4,7 @@
 To provide a secure system
 * For Students to look at courses and enroll
 * For Teachers to manage courses
+* For Admins to approve and manage users
 
 ## Deployment
 **Host Site:** Render.  \
@@ -472,6 +473,7 @@ Note: `/api/courses/<pk>` has no trailing slash, but the router-generated routes
 ## Features
 * Allow teachers to assign them selves to courses, and only allow them to edit their courses
 * Allow admins to change the roles of users
+* Add character count indicators to all input fields, and indicate when the character count is over
 
 ## Security
 * Add rate limiting for login api end point
