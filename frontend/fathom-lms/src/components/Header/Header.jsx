@@ -13,11 +13,7 @@ export default function Header() {
     <>
       <div className={styles.header}>
         <div className={styles.heroContainer}>
-          <img
-            className={styles.fathomLogo}
-            src={logo}
-            alt="Fathom logo, also link to home screen"
-          />
+          <img className={styles.fathomLogo} src={logo} alt="Fathom logo" />
           <h1 className={styles.appTitle}>{APP_NAME}</h1>
         </div>
         {isUserManagement && (
