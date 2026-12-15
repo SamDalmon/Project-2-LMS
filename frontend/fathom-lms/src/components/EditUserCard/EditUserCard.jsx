@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AccountCircle } from "@mui/icons-material";
 import { Stack, Button, TextField } from "@mui/material";
 import { usePendingAction } from "@/hooks/usePendingAction";
-import { USER_STATUS } from "../../constants";
+import { USER_STATUS, USER_FIELD_MAX_LENGTH } from "../../constants";
 
 const STATUS_ICON_CLASS = {
   [USER_STATUS.ACTIVE]: styles.statusActive,
@@ -86,6 +86,9 @@ export default function EditUserCard({
                   onChange={handleChange}
                   error={formErrors[key]}
                   disabled={pendingSave}
+                  slotProps={{
+                    htmlInput: { maxLength: USER_FIELD_MAX_LENGTH[key] },
+                  }}
                   sx={{
                     "& .MuiInputLabel-root": {
                       textTransform: "capitalize",

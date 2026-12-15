@@ -9,3 +9,12 @@ export const USER_ROLE = Object.freeze({
   TEACHER: "teacher",
   ADMIN: "admin",
 });
+
+// Must match the max_length of Django's AbstractUser fields, which
+// CustomUser in backend/users/models.py inherits
+export const USER_FIELD_MAX_LENGTH = Object.freeze({
+  username: 150,
+  email: 254,
+  first_name: 150,
+  last_name: 150,
+});

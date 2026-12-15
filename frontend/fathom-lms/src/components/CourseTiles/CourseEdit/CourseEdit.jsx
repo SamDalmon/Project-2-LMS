@@ -3,6 +3,7 @@ import { useState } from "react";
 import TextField from "@mui/material/TextField";
 import TeacherActions from "../TeacherActions/TeacherActions";
 import { usePendingAction } from "@/hooks/usePendingAction";
+import { COURSE_FIELD_MAX_LENGTH } from "@/constants";
 
 export default function CourseEdit({
   initialCourse: { id, title, description },
@@ -67,6 +68,9 @@ export default function CourseEdit({
           onChange={handleChange}
           error={formErrors.title}
           disabled={pendingSave}
+          slotProps={{
+            htmlInput: { maxLength: COURSE_FIELD_MAX_LENGTH.title },
+          }}
           sx={{
             width: "100%",
             "& fieldset": {
@@ -85,6 +89,9 @@ export default function CourseEdit({
           onChange={handleChange}
           error={formErrors.description}
           disabled={pendingSave}
+          slotProps={{
+            htmlInput: { maxLength: COURSE_FIELD_MAX_LENGTH.description },
+          }}
           sx={{
             width: "100%",
             "& fieldset": {

@@ -1,4 +1,5 @@
 import TextField from "@mui/material/TextField";
+import { USER_FIELD_MAX_LENGTH } from "@/constants";
 
 export default function AuthForm({
   authFields,
@@ -27,6 +28,9 @@ export default function AuthForm({
         onChange={handleChange}
         error={formErrors.username}
         disabled={isPending}
+        slotProps={{
+          htmlInput: { maxLength: USER_FIELD_MAX_LENGTH.username },
+        }}
       />
       <TextField
         name="password"
