@@ -49,6 +49,15 @@ class CanCreateCourses(BasePermission):
         )
 
 
+class CanEditCourses(BasePermission):
+    message = "You don't have the permissions to edit courses"
+
+    def has_permission(self, request, view):
+        return has_permission(
+            request.user, makePermissionKey(Model.COURSE, ModelAction.UPDATE)
+        )
+
+
 class CanDeleteCourses(BasePermission):
     message = "You don't have the permissions to delete a course"
 

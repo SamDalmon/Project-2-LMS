@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from users.permissions import (
     CanCreateCourses,
     CanDeleteCourses,
+    CanEditCourses,
     CanSelfEnroll,
     CanSelfUnEnroll,
     IsActive,
@@ -57,7 +58,8 @@ class CourseDetailView(generics.RetrieveUpdateDestroyAPIView):
     base_permissions = [IsAuthenticated, IsActive]
 
     action_permissions = {
-        "PUT": CanCreateCourses,
+        "PUT": CanEditCourses,
+        "PATCH": CanEditCourses,
         "DELETE": CanDeleteCourses,
     }
 
